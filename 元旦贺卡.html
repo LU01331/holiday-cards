@@ -1,0 +1,4317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#040816" />
+  <meta property="og:title" content="星河赴新 · 2027 元旦跨年星塔贺卡" />
+  <meta property="og:description" content="把新旧交替的零点星光，为你筑成一座跨年星塔。" />
+  <title>致挚友 · 2027 元旦星河贺卡</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040816'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2364e8ff' stroke-width='1.5' opacity='0.65'/%3E%3Cpath d='M32 6l4.4 19.2L56 32l-19.6 6.8L32 58l-4.4-19.2L8 32l19.6-6.8z' fill='%23f6d384'/%3E%3C/svg%3E"
+  />
+  <style>
+    /* ============================================================================
+     * 星河赴新 · 午夜流金与极光冰蓝 2027 元旦 3D 贺卡样式表
+     * 零外部字体 CDN 依赖，纯系统衬线/无衬线字体栈，支持 file:// 与 https:// 即开即享
+     * ============================================================================ */
+
+    :root {
+      --bg-deep: #040816;
+      --sapphire-panel: rgba(9, 16, 36, 0.84);
+      --sapphire-solid: #091127;
+      --gold-bright: #fff4d6;
+      --gold-primary: #f6d384;
+      --gold-deep: #c49542;
+      --platinum: #eef4ff;
+      --cyan-bright: #64e8ff;
+      --cyan-soft: rgba(100, 232, 255, 0.22);
+      --violet-accent: #b993ff;
+      --text-main: #eef4ff;
+      --text-muted: rgba(226, 236, 255, 0.76);
+      --text-dim: rgba(202, 218, 248, 0.54);
+      --border-gold: rgba(246, 211, 132, 0.34);
+      --border-gold-strong: rgba(246, 211, 132, 0.64);
+      --border-cyan: rgba(100, 232, 255, 0.44);
+
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", "Georgia", serif;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* ---------- 3D Canvas & Vignette ---------- */
+    #webgl-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+
+    #webgl-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .scene-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse at 50% 48%,
+        rgba(4, 8, 22, 0) 45%,
+        rgba(3, 6, 18, 0.54) 100%
+      );
+    }
+
+    /* ---------- Projected 3D Ornament Floating Markers ---------- */
+    #ornament-markers-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ornament-marker {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px 5px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 211, 132, 0.58);
+      background: rgba(7, 13, 30, 0.74);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--gold-bright);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      pointer-events: auto;
+      transform: translate3d(-200px, -200px, 0) translate(-50%, -50%);
+      box-shadow: 0 0 18px rgba(246, 211, 132, 0.26);
+      transition: opacity 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .ornament-marker::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      border: 1px solid rgba(100, 232, 255, 0.36);
+      animation: markerPulse 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .ornament-marker:hover,
+    .ornament-marker.is-hovered {
+      background: rgba(16, 26, 52, 0.94);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 24px rgba(246, 211, 132, 0.55), 0 0 14px rgba(100, 232, 255, 0.32);
+    }
+
+    .ornament-marker .marker-glyph {
+      color: var(--gold-primary);
+      font-size: 12px;
+    }
+
+    .ornament-marker.is-lit {
+      border-color: rgba(100, 232, 255, 0.64);
+      background: rgba(7, 24, 38, 0.78);
+      color: #e4fbff;
+      box-shadow: 0 0 18px rgba(100, 232, 255, 0.34);
+    }
+
+    .ornament-marker.is-lit::before {
+      animation: none;
+      opacity: 0;
+    }
+
+    .ornament-marker.is-lit .marker-glyph {
+      color: var(--cyan-bright);
+    }
+
+    .ornament-marker.is-backside {
+      opacity: 0.34 !important;
+    }
+
+    @keyframes markerPulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.65;
+      }
+      100% {
+        transform: scale(1.42);
+        opacity: 0;
+      }
+    }
+
+    /* ---------- Corner Filigree Accents ---------- */
+    .corner-filigree {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+      border-color: rgba(246, 211, 132, 0.64);
+      border-style: solid;
+      border-width: 0;
+    }
+
+    .corner-filigree.tl {
+      top: 12px;
+      left: 12px;
+      border-top-width: 1.5px;
+      border-left-width: 1.5px;
+    }
+
+    .corner-filigree.tr {
+      top: 12px;
+      right: 12px;
+      border-top-width: 1.5px;
+      border-right-width: 1.5px;
+    }
+
+    .corner-filigree.bl {
+      bottom: 12px;
+      left: 12px;
+      border-bottom-width: 1.5px;
+      border-left-width: 1.5px;
+    }
+
+    .corner-filigree.br {
+      bottom: 12px;
+      right: 12px;
+      border-bottom-width: 1.5px;
+      border-right-width: 1.5px;
+    }
+
+    /* ---------- Stage 1: Opening Ceremony Overlay ---------- */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(
+        circle at 50% 45%,
+        rgba(14, 28, 62, 0.36),
+        rgba(4, 8, 22, 0.74)
+      );
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro-overlay.is-leaving {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .intro-card {
+      position: relative;
+      width: 100%;
+      max-width: 468px;
+      padding: 46px 38px 38px;
+      text-align: center;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 86% 12%, rgba(100, 232, 255, 0.11), transparent 44%),
+        radial-gradient(circle at 14% 88%, rgba(185, 147, 255, 0.10), transparent 46%),
+        linear-gradient(165deg, rgba(11, 20, 44, 0.88), rgba(6, 11, 26, 0.92));
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.68),
+        0 0 60px rgba(100, 232, 255, 0.11),
+        0 0 42px rgba(246, 211, 132, 0.10),
+        inset 0 1px 0 rgba(238, 244, 255, 0.18);
+      animation: cardFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .intro-emblem {
+      margin: 0 auto 18px;
+      display: inline-flex;
+      animation: floatGentle 4.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 16px rgba(100, 232, 255, 0.36)) drop-shadow(0 0 12px rgba(246, 211, 132, 0.38));
+    }
+
+    .intro-badge {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      color: var(--cyan-bright);
+      opacity: 0.88;
+      margin-bottom: 12px;
+    }
+
+    .intro-greeting {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 5vw, 40px);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, #ffffff 0%, #f6d384 52%, #9fefff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto 18px;
+      color: var(--gold-primary);
+      font-size: 11px;
+    }
+
+    .gold-divider::before,
+    .gold-divider::after {
+      content: "";
+      width: 58px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(100, 232, 255, 0.55), rgba(246, 211, 132, 0.65), transparent);
+    }
+
+    .intro-subtitle {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.78;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .btn-ignite {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 244px;
+      padding: 14px 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 244, 214, 0.78);
+      background: linear-gradient(135deg, #fae09c 0%, #e4b75b 52%, #c28e37 100%);
+      color: #0e1222;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      cursor: pointer;
+      box-shadow:
+        0 10px 32px rgba(246, 211, 132, 0.34),
+        0 0 22px rgba(100, 232, 255, 0.22),
+        inset 0 1px 0 rgba(255, 253, 244, 0.7);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-ignite:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 14px 40px rgba(246, 211, 132, 0.50),
+        0 0 28px rgba(100, 232, 255, 0.34),
+        inset 0 1px 0 rgba(255, 253, 244, 0.88);
+      filter: brightness(1.06);
+    }
+
+    .btn-ignite:active {
+      transform: translateY(0);
+    }
+
+    .btn-ignite-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.48) 50%, transparent 75%);
+      transform: translateX(-120%);
+      animation: shimmerSweep 3.2s ease-in-out infinite;
+    }
+
+    .intro-hint {
+      margin-top: 20px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+    }
+
+    /* ---------- Stage 2: HUD Overlay ---------- */
+    .hud-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: max(20px, env(safe-area-inset-top)) 26px max(22px, env(safe-area-inset-bottom));
+      opacity: 1;
+      transition: opacity 0.85s ease;
+    }
+
+    .hud-layer.is-fading-in {
+      opacity: 0;
+    }
+
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hud-brand {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(7, 13, 30, 0.66);
+      border: 1px solid rgba(100, 232, 255, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .hud-star-dot {
+      color: var(--cyan-bright);
+      font-size: 12px;
+    }
+
+    .hud-top-tag {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      color: var(--gold-bright);
+      opacity: 0.92;
+    }
+
+    .hud-actions {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(7, 13, 30, 0.68);
+      border: 1px solid rgba(246, 211, 132, 0.32);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--platinum);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .hud-icon-btn:hover {
+      background: rgba(16, 28, 56, 0.88);
+      border-color: var(--border-cyan);
+      transform: translateY(-1px);
+    }
+
+    .hud-icon-btn .btn-glyph {
+      color: var(--gold-primary);
+      font-size: 14px;
+    }
+
+    /* Music equalizer bars */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+      width: 12px;
+    }
+
+    .eq-bars i {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--cyan-bright);
+      transition: height 0.2s ease, opacity 0.2s ease;
+    }
+
+    .hud-icon-btn.is-playing .eq-bars i:nth-child(1) {
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+    .hud-icon-btn.is-playing .eq-bars i:nth-child(2) {
+      animation: eqBounce 0.72s ease-in-out 0.2s infinite;
+    }
+    .hud-icon-btn.is-playing .eq-bars i:nth-child(3) {
+      animation: eqBounce 1.05s ease-in-out 0.4s infinite;
+    }
+
+    .hud-icon-btn:not(.is-playing) {
+      opacity: 0.72;
+    }
+
+    /* ---------- All-Lit Celebration Toast ---------- */
+    .all-lit-toast {
+      pointer-events: auto;
+      align-self: center;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 580px;
+      padding: 12px 16px 12px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(10, 26, 48, 0.92), rgba(22, 20, 42, 0.92));
+      border: 1px solid rgba(100, 232, 255, 0.58);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.58), 0 0 36px rgba(100, 232, 255, 0.22);
+      animation: toastSlideDown 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .toast-icon {
+      font-size: 20px;
+      color: var(--cyan-bright);
+      filter: drop-shadow(0 0 10px rgba(100, 232, 255, 0.75));
+    }
+
+    .toast-body {
+      flex: 1;
+      text-align: left;
+    }
+
+    .toast-body strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--gold-bright);
+      margin-bottom: 2px;
+    }
+
+    .toast-body p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .toast-cta {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 244, 214, 0.68);
+      background: linear-gradient(135deg, #fae09c, #cf9b42);
+      color: #0e1222;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toast-close {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .toast-close:hover {
+      color: var(--gold-bright);
+    }
+
+    /* ---------- HUD Bottom Controls ---------- */
+    .hud-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .hud-controls-row {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(7, 13, 30, 0.74);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.2s ease, background 0.25s ease;
+    }
+
+    .progress-pill:hover {
+      border-color: var(--border-cyan);
+      background: rgba(14, 25, 52, 0.88);
+      transform: translateY(-1px);
+    }
+
+    .progress-label {
+      color: var(--text-muted);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+
+    .progress-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .progress-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 211, 132, 0.56);
+      background: rgba(246, 211, 132, 0.14);
+      transition: background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .progress-dot.is-lit {
+      border-color: var(--cyan-bright);
+      background: var(--cyan-bright);
+      box-shadow: 0 0 10px rgba(100, 232, 255, 0.88);
+    }
+
+    .progress-count {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--gold-bright);
+      font-size: 12px;
+    }
+
+    .btn-letter {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 211, 132, 0.65);
+      background: linear-gradient(135deg, rgba(246, 211, 132, 0.22), rgba(100, 232, 255, 0.16));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--gold-bright);
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42), 0 0 22px rgba(246, 211, 132, 0.18);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-letter:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(246, 211, 132, 0.34), rgba(100, 232, 255, 0.26));
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 30px rgba(100, 232, 255, 0.30);
+    }
+
+    .btn-letter.has-ps-unlocked {
+      border-color: rgba(100, 232, 255, 0.88);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.48), 0 0 28px rgba(100, 232, 255, 0.34);
+    }
+
+    .letter-ps-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(100, 232, 255, 0.22);
+      border: 1px solid rgba(100, 232, 255, 0.66);
+      color: #e4fbff;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .hud-hint {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    /* ---------- Modals Shared ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(4, 8, 22, 0.74);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      animation: fadeIn 0.28s ease both;
+    }
+
+    .modal-panel {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 88% 10%, rgba(100, 232, 255, 0.10), transparent 44%),
+        linear-gradient(168deg, rgba(13, 22, 46, 0.96), rgba(7, 12, 28, 0.98));
+      border: 1px solid var(--border-gold-strong);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.78),
+        0 0 55px rgba(100, 232, 255, 0.12),
+        inset 0 1px 0 rgba(238, 244, 255, 0.16);
+      animation: modalRise 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 211, 132, 0.30);
+      background: rgba(10, 18, 38, 0.76);
+      color: var(--gold-bright);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(100, 232, 255, 0.20);
+      border-color: var(--cyan-bright);
+      transform: rotate(90deg);
+    }
+
+    /* ---------- Ornament Memory Card ---------- */
+    .ornament-card {
+      max-width: 456px;
+      padding: 34px 32px 28px;
+    }
+
+    .ornament-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 36px;
+      margin-bottom: 18px;
+    }
+
+    .ornament-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(100, 232, 255, 0.13);
+      border: 1px solid rgba(100, 232, 255, 0.38);
+      color: var(--cyan-bright);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .ornament-step {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+    }
+
+    .ornament-image-wrap {
+      margin-bottom: 18px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(246, 211, 132, 0.36);
+      background: #060b1a;
+      max-height: 220px;
+    }
+
+    .ornament-image-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+    }
+
+    .ornament-title {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .ornament-content {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--text-main);
+      opacity: 0.92;
+      margin-bottom: 26px;
+      user-select: text;
+    }
+
+    .ornament-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-gold-solid {
+      flex: 1;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 244, 214, 0.72);
+      background: linear-gradient(135deg, #fae09c, #cf9b42);
+      color: #0e1222;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-gold-solid:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-gold-ghost {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: transparent;
+      color: var(--gold-bright);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-gold-ghost:hover {
+      background: rgba(100, 232, 255, 0.12);
+      border-color: var(--border-cyan);
+    }
+
+    /* ---------- Main New Year Letter Modal ---------- */
+    .letter-card {
+      max-width: 596px;
+      max-height: min(86vh, 760px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 86% 12%, rgba(246, 211, 132, 0.11), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(100, 232, 255, 0.10), transparent 46%),
+        radial-gradient(circle at 50% 50%, rgba(185, 147, 255, 0.05), transparent 60%),
+        linear-gradient(170deg, #0e1730 0%, #070d1f 100%);
+    }
+
+    .letter-scroll {
+      overflow-y: auto;
+      padding: 40px 42px 36px;
+      user-select: text;
+      touch-action: pan-y;
+    }
+
+    .letter-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 232, 255, 0.30);
+      border-radius: 99px;
+    }
+
+    .letter-crest {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .crest-line {
+      width: 72px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(100, 232, 255, 0.55), rgba(246, 211, 132, 0.65), transparent);
+    }
+
+    .crest-star {
+      color: var(--gold-primary);
+      font-size: 15px;
+      filter: drop-shadow(0 0 8px rgba(100, 232, 255, 0.65));
+    }
+
+    .letter-salutation {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .letter-paragraphs p {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.95;
+      color: var(--text-main);
+      opacity: 0.92;
+      margin-bottom: 16px;
+      text-indent: 2em;
+    }
+
+    /* Hidden P.S. Section */
+    .letter-ps-box {
+      margin: 24px 0 26px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      transition: border-color 0.4s ease, background 0.4s ease;
+    }
+
+    .letter-ps-box.is-locked {
+      border: 1px dashed rgba(246, 211, 132, 0.38);
+      background: rgba(100, 232, 255, 0.04);
+    }
+
+    .ps-locked-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .ps-lock-icon {
+      color: var(--cyan-bright);
+      font-size: 18px;
+    }
+
+    .ps-locked-view p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .btn-ps-find {
+      margin-top: 2px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(100, 232, 255, 0.50);
+      background: rgba(100, 232, 255, 0.14);
+      color: var(--platinum);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-ps-find:hover {
+      background: rgba(100, 232, 255, 0.26);
+      border-color: var(--cyan-bright);
+    }
+
+    .letter-ps-box.is-unlocked {
+      border: 1px solid rgba(100, 232, 255, 0.56);
+      background: linear-gradient(135deg, rgba(16, 42, 66, 0.50), rgba(36, 26, 58, 0.44));
+      box-shadow: 0 0 28px rgba(100, 232, 255, 0.16);
+    }
+
+    .ps-unlocked-label {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--cyan-bright);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .ps-unlocked-content {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--gold-bright);
+    }
+
+    .letter-signature {
+      text-align: right;
+      padding-top: 8px;
+    }
+
+    .letter-closing {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .letter-sender {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .letter-date {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+    }
+
+    /* ---------- Animations ---------- */
+    @keyframes cardFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0%, 55% {
+        transform: translateX(-130%);
+      }
+      100% {
+        transform: translateX(130%);
+      }
+    }
+
+    @keyframes eqBounce {
+      0%, 100% {
+        height: 4px;
+      }
+      50% {
+        height: 13px;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes modalRise {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes toastSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ---------- Mobile Portrait Responsive ---------- */
+    @media (max-width: 640px) {
+      .intro-card {
+        padding: 34px 24px 28px;
+      }
+
+      .intro-subtitle {
+        font-size: 15px;
+        margin-bottom: 24px;
+      }
+
+      .hud-layer {
+        padding: max(14px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+      }
+
+      .hud-brand {
+        padding: 6px 12px;
+      }
+
+      .hud-top-tag {
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+
+      .hud-icon-btn {
+        padding: 7px 11px;
+        font-size: 12px;
+      }
+
+      .hud-icon-btn .btn-label {
+        display: none;
+      }
+
+      .hud-controls-row {
+        width: 100%;
+        gap: 8px;
+      }
+
+      .progress-pill {
+        padding: 9px 14px;
+        gap: 8px;
+      }
+
+      .btn-letter {
+        padding: 9px 16px;
+        font-size: 13px;
+      }
+
+      .hud-hint {
+        font-size: 11px;
+      }
+
+      .all-lit-toast {
+        width: 100%;
+        gap: 10px;
+        padding: 10px 12px;
+      }
+
+      .ornament-card {
+        padding: 28px 22px 24px;
+      }
+
+      .ornament-title {
+        font-size: 20px;
+      }
+
+      .letter-scroll {
+        padding: 32px 22px 28px;
+      }
+
+      .letter-salutation {
+        font-size: 20px;
+      }
+
+      .letter-paragraphs p {
+        font-size: 15px;
+        line-height: 1.88;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 3D WebGL Canvas Mount -->
+  <div id="webgl-container" aria-label="3D 跨年流金星晷与祈愿星塔互动场景"></div>
+
+  <!-- Subtle Radial Vignette for Editorial Contrast -->
+  <div class="scene-vignette" aria-hidden="true"></div>
+
+  <!-- Projected 3D Ornament Floating Markers -->
+  <div id="ornament-markers-layer" aria-label="跨年星塔新岁星签标记"></div>
+
+  <!-- Stage 1: Opening Ceremony Overlay -->
+  <section id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-greeting">
+    <div class="intro-card">
+      <div class="corner-filigree tl" aria-hidden="true"></div>
+      <div class="corner-filigree tr" aria-hidden="true"></div>
+      <div class="corner-filigree bl" aria-hidden="true"></div>
+      <div class="corner-filigree br" aria-hidden="true"></div>
+
+      <div class="intro-emblem" aria-hidden="true">
+        <svg viewBox="0 0 84 84" width="58" height="58" fill="none">
+          <circle cx="42" cy="42" r="36" stroke="url(#nyCyanRing)" stroke-width="0.9" stroke-dasharray="2.5 4" opacity="0.78" />
+          <ellipse cx="42" cy="42" rx="31" ry="13" transform="rotate(-28 42 42)" stroke="url(#nyGoldRing)" stroke-width="0.95" opacity="0.72" />
+          <ellipse cx="42" cy="42" rx="31" ry="13" transform="rotate(28 42 42)" stroke="url(#nyCyanRing)" stroke-width="0.85" opacity="0.58" />
+          <path d="M42 8L46.4 35.4L74 42L46.4 48.6L42 76L37.6 48.6L10 42L37.6 35.4L42 8Z" fill="url(#nyGoldFill)" />
+          <path d="M42 20L44.6 37.8L62 42L44.6 46.2L42 64L39.4 46.2L22 42L39.4 37.8L42 20Z" fill="#eef9ff" opacity="0.9" />
+          <defs>
+            <linearGradient id="nyCyanRing" x1="6" y1="6" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#64e8ff" />
+              <stop offset="0.55" stop-color="#eef4ff" />
+              <stop offset="1" stop-color="#b993ff" />
+            </linearGradient>
+            <linearGradient id="nyGoldRing" x1="8" y1="74" x2="76" y2="10" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fff4d6" />
+              <stop offset="0.5" stop-color="#f6d384" />
+              <stop offset="1" stop-color="#b68334" />
+            </linearGradient>
+            <linearGradient id="nyGoldFill" x1="42" y1="8" x2="42" y2="76" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fff8e4" />
+              <stop offset="0.5" stop-color="#f6d384" />
+              <stop offset="1" stop-color="#c49542" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <p id="intro-badge" class="intro-badge">NEW YEAR EDITION · 2027</p>
+      <h1 id="intro-greeting" class="intro-greeting">To 阿星</h1>
+      <div class="gold-divider" aria-hidden="true"><span>✦</span></div>
+      <p id="intro-subtitle" class="intro-subtitle">把新旧交替的零点星光，为你筑成一座跨年星塔</p>
+
+      <button id="btn-ignite" class="btn-ignite" type="button">
+        <span class="btn-ignite-shimmer" aria-hidden="true"></span>
+        <span id="btn-ignite-text">点亮 2027 的第一束星光</span>
+      </button>
+
+      <p id="intro-hint" class="intro-hint">建议开启声音体验 · 电脑全屏观赏更佳</p>
+    </div>
+  </section>
+
+  <!-- Stage 2: Interactive HUD Layer -->
+  <div id="hud-layer" class="hud-layer is-hidden">
+    <header class="hud-top">
+      <div class="hud-brand">
+        <span class="hud-star-dot" aria-hidden="true">✦</span>
+        <span id="hud-top-tag" class="hud-top-tag">HAPPY NEW YEAR 2027 · FOR 阿星</span>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-firework" class="hud-icon-btn" type="button" title="在午夜星河燃放一朵流金极光烟花">
+          <span class="btn-glyph" aria-hidden="true">✧</span>
+          <span class="btn-label">跨年烟花</span>
+        </button>
+
+        <button id="btn-music" class="hud-icon-btn is-playing" type="button" aria-pressed="true" title="开启或暂停《友谊地久天长》八音盒背景音乐">
+          <span class="eq-bars" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span id="btn-music-label" class="btn-label">友谊地久天长</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- All 5 Astral Beacons Lit Celebration Toast -->
+    <div id="all-lit-toast" class="all-lit-toast is-hidden" role="status" aria-live="polite">
+      <div class="toast-icon" aria-hidden="true">✦</div>
+      <div class="toast-body">
+        <strong id="toast-title">五枚新岁星签已全部点亮</strong>
+        <p id="toast-subtitle">跨年星塔极光已为你绽放，新年信笺末尾解锁了一段隐藏寄语</p>
+      </div>
+      <button id="btn-toast-open" class="toast-cta" type="button">立即查看隐藏寄语</button>
+      <button id="btn-toast-close" class="toast-close" type="button" aria-label="关闭提示">×</button>
+    </div>
+
+    <footer class="hud-bottom">
+      <div class="hud-controls-row">
+        <button id="btn-progress" class="progress-pill" type="button" title="点击自动旋转视角，为你定位下一枚未点亮的新岁星签">
+          <span id="progress-label" class="progress-label">星签收集</span>
+          <span id="progress-dots" class="progress-dots" aria-hidden="true"></span>
+          <span id="progress-count" class="progress-count">0 / 5</span>
+        </button>
+
+        <button id="btn-open-letter" class="btn-letter" type="button">
+          <span class="btn-letter-icon" aria-hidden="true">✉</span>
+          <span id="btn-letter-text">开启新年信笺</span>
+          <span id="letter-ps-badge" class="letter-ps-badge is-hidden">P.S. 已解锁</span>
+        </button>
+      </div>
+
+      <p id="hud-hint" class="hud-hint">拖拽 360° 环绕 · 滚轮缩放 · 点击星塔上 5 枚星签收集新年寄语 · 双击夜空燃放烟花</p>
+    </footer>
+  </div>
+
+  <!-- Astral Beacon Memory Card Modal -->
+  <div id="ornament-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="ornament-title">
+    <div class="modal-panel ornament-card">
+      <div class="corner-filigree tl" aria-hidden="true"></div>
+      <div class="corner-filigree tr" aria-hidden="true"></div>
+      <div class="corner-filigree bl" aria-hidden="true"></div>
+      <div class="corner-filigree br" aria-hidden="true"></div>
+
+      <button class="modal-close-btn" data-close="ornament" type="button" aria-label="关闭星签卡片">×</button>
+
+      <div class="ornament-header">
+        <span id="ornament-tag" class="ornament-tag">新岁星签 01 · 翻篇</span>
+        <span id="ornament-progress-tag" class="ornament-step">1 / 5</span>
+      </div>
+
+      <div id="ornament-image-wrap" class="ornament-image-wrap is-hidden">
+        <img id="ornament-image" alt="专属回忆配图" />
+      </div>
+
+      <h2 id="ornament-title" class="ornament-title">把旧岁的遗憾轻轻合上</h2>
+      <p id="ornament-content" class="ornament-content"></p>
+
+      <div class="ornament-footer">
+        <button id="btn-ornament-next" class="btn-gold-solid" type="button">寻下一枚星签 →</button>
+        <button class="btn-gold-ghost" data-close="ornament" type="button">继续赏塔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main New Year Letter Modal -->
+  <div id="letter-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="letter-salutation">
+    <div class="modal-panel letter-card">
+      <div class="corner-filigree tl" aria-hidden="true"></div>
+      <div class="corner-filigree tr" aria-hidden="true"></div>
+      <div class="corner-filigree bl" aria-hidden="true"></div>
+      <div class="corner-filigree br" aria-hidden="true"></div>
+
+      <button class="modal-close-btn" data-close="letter" type="button" aria-label="关闭新年信笺">×</button>
+
+      <div class="letter-scroll">
+        <div class="letter-crest" aria-hidden="true">
+          <span class="crest-line"></span>
+          <span class="crest-star">✦</span>
+          <span class="crest-line"></span>
+        </div>
+
+        <h2 id="letter-salutation" class="letter-salutation">展信佳，阿星：</h2>
+
+        <div id="letter-paragraphs" class="letter-paragraphs"></div>
+
+        <!-- Hidden P.S. Box (Locked until 5/5 beacons lit, then revealed!) -->
+        <div id="letter-ps-box" class="letter-ps-box is-locked">
+          <div id="letter-ps-locked" class="ps-locked-view">
+            <div class="ps-lock-icon" aria-hidden="true">✧</div>
+            <p id="letter-ps-locked-text"></p>
+            <button id="btn-ps-find" class="btn-ps-find" type="button">去寻下一枚星签 →</button>
+          </div>
+
+          <div id="letter-ps-unlocked" class="ps-unlocked-view is-hidden">
+            <p id="letter-ps-label" class="ps-unlocked-label">✦ P.S. 只留给耐心的你的跨年彩蛋</p>
+            <p id="letter-ps-content" class="ps-unlocked-content"></p>
+          </div>
+        </div>
+
+        <div class="letter-signature">
+          <p id="letter-closing" class="letter-closing">祝 2027 元旦快乐 · 万事胜意</p>
+          <p id="letter-sender" class="letter-sender">你的挚友</p>
+          <p id="letter-date" class="letter-date">2027 · 元旦零点</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js + Postprocessing Bundle (compatible with both file:// and https://) -->
+  <script src="./vendor/three.bundle.min.js"></script>
+
+  <!-- =========================================================================
+       ✨ 2027 元旦跨年贺卡 · 专属文案与配置中心（一处修改，即刻生效）
+       ========================================================================= -->
+  <script>
+    /**
+     * 只需修改下面引号里的文字，保存后直接双击「元旦贺卡.html」即可在浏览器预览！
+     * 支持变量占位符：{recipient} 会自动替换为 recipientName（挚友称呼）。
+     */
+    window.CARD_CONFIG = {
+      // 浏览器标签页标题
+      pageTitle: '致挚友 · 2027 元旦星河贺卡',
+
+      // 基本称呼、署名与日期
+      recipientName: '俊来', // 👈 在这里改成你朋友的称呼 / 昵称
+      senderName: '你的挚友', // 👈 在这里改成你的署名
+      dateText: '2027 · 元旦零点',
+
+      // 开场仪式页文案
+      intro: {
+        badge: 'NEW YEAR EDITION · 2027',
+        greeting: 'To {recipient}',
+        subtitle: '把新旧交替的零点星光，为你筑成一座跨年星塔',
+        buttonText: '点亮 2027 的第一束星光',
+        hintText: '建议开启声音体验 · 电脑全屏观赏更佳',
+      },
+
+      // 主界面悬浮 HUD 提示
+      hud: {
+        topTag: 'HAPPY NEW YEAR 2027 · FOR {recipient}',
+        hintDesktop: '拖拽 360° 环绕 · 滚轮缩放 · 点击星塔上 5 枚星签收集新年寄语 · 双击夜空燃放烟花',
+        hintMobile: '单指旋转 · 双指缩放 · 点击星塔星签收集寄语 · 双击夜空放烟花',
+        progressLabel: '星签收集',
+        letterButtonText: '开启新年信笺',
+        musicPlayingLabel: '友谊地久天长',
+        musicMutedLabel: '已静音',
+      },
+
+      // 悬浮在 3D 跨年星塔周围的 5 枚专属「新岁星签」
+      // 提示：如想为某枚星签配图，将照片放到 assets/ 目录，并填写如 image: './assets/photo1.jpg'
+      ornaments: [
+        {
+          id: 'beacon-1',
+          angleDeg: 18,
+          heightRatio: 0.20,
+          tag: '新岁星签 01 · 翻篇',
+          title: '把旧岁的遗憾轻轻合上',
+          content:
+            '这一年总有几页写得匆忙、或者没那么尽兴的地方。没关系，跨过零点就让它们留在旧日历里吧。你已经很认真地撑过了所有难熬的时刻，新的一年值得轻装上阵。',
+          image: '', // 可选：填入 './assets/photo1.jpg'
+        },
+        {
+          id: 'beacon-2',
+          angleDeg: 90,
+          heightRatio: 0.36,
+          tag: '新岁星签 02 · 同行',
+          title: '庆幸新一年列表里还有你',
+          content:
+            '年纪越大越觉得，能一起说废话、也能在关键时候托底的朋友有多难得。零点钟声敲响的时候，想到 2027 的日程里依然有你，整件事就莫名让人安心。',
+          image: '',
+        },
+        {
+          id: 'beacon-3',
+          angleDeg: 162,
+          heightRatio: 0.52,
+          tag: '新岁星签 03 · 底气',
+          title: '愿你拥有随时出发的自由',
+          content:
+            '新的一年，不必非要活成别人眼里的标准答案。想换一条路就大胆试试，想停下来歇会儿就理直气壮地放空——愿你口袋有余粮，心里有余地，进退都从容。',
+          image: '',
+        },
+        {
+          id: 'beacon-4',
+          angleDeg: 234,
+          heightRatio: 0.68,
+          tag: '新岁星签 04 · 偏爱',
+          title: '平凡日子里的小确幸',
+          content:
+            '比起虚无缥缈的宏大愿望，我更想祝你：今年喝到的每杯咖啡都合胃口，赶车总能踩点坐上，加班的夜晚都有好天气和顺路的晚风，平凡日子里常有被偏爱的瞬间。',
+          image: '',
+        },
+        {
+          id: 'beacon-5',
+          angleDeg: 306,
+          heightRatio: 0.82,
+          tag: '新岁星签 05 · 启程',
+          title: '2027，我们继续见好风景',
+          content:
+            '把今年没来得及约的饭、没去成的小城、还没聊完的天，统统记到 2027 的账上吧。敬我们历尽山海依然投缘，也敬接下来的三百六十五天，好戏才刚刚开场。',
+          image: '',
+        },
+      ],
+
+      // 五枚星签全部点亮时的顶部庆贺横幅
+      allLitBanner: {
+        title: '五枚新岁星签已全部点亮',
+        subtitle: '跨年星塔极光已为你绽放，新年信笺末尾解锁了一段隐藏寄语',
+        buttonText: '立即查看隐藏寄语',
+      },
+
+      // 主新年信笺内容（点击塔顶启明星或底部“开启新年信笺”随时可打开）
+      letter: {
+        salutation: '展信佳，{recipient}：',
+        paragraphs: [
+          '当指针稳稳拨过零点，2026 就正式变成了身后的一段序章。趁着新旧交替、星河最亮的这一刻，亲手为你筑起这座会旋转的跨年星塔。',
+          '回想过去这三百多个日夜，我们都在各自的轨道里奔波忙碌，偶尔互相打气，偶尔一起吐槽生活里的小插曲。能有一个不需要端着、也不用担心说错话的朋友，真的是这一年最踏实的幸运。',
+          '站在 2027 的起点，不想给你太多沉重的期许。只愿你这一年睡得安稳、吃得痛快，遇到的合作都顺心，奔赴的热爱都有回音；就算偶尔撞上逆风，也永远有转身就能歇脚的地方。',
+          '新岁的星图已经展开，无论接下来走到哪一座城市、哪一段新旅程，记得随时报个平安、分享点好消息。2027，祝你明亮、自由、尽兴而归。',
+        ],
+        // 隐藏 P.S.（点亮全部 5 枚星签前显示提示，集齐后自动揭晓）
+        psLockedText: '点亮星塔上全部 {total} 枚发光星签，即可解锁信末隐藏 P.S.（当前已点亮 {count}/{total}）',
+        psFindButtonText: '去寻下一枚星签 →',
+        psUnlockedLabel: '✦ P.S. 只留给耐心的你的跨年彩蛋',
+        psUnlockedContent:
+          '藏在星塔里的五枚星签，其实是我偷偷替你许下的五个新年愿望。新的一年，愿你所求皆如愿，所行化坦途；如果偶尔觉得世界太吵、步子太赶，别忘了我这边永远为你留着一把椅子和一顿热腾腾的夜宵。元旦快乐，2027 我们继续并肩！',
+        closing: '祝 2027 元旦快乐 · 万事胜意',
+      },
+
+      // 音乐与音效设置
+      audio: {
+        enabledByDefault: true,
+        // 可选：把自己的 MP3 放到 assets/ 目录，填入例如 './assets/newyear.mp3' 即可替换内置八音盒《友谊地久天长》
+        // 留空 '' 时默认播放零加载延迟的内置八音盒版《Auld Lang Syne 友谊地久天长》
+        customBgmUrl: '',
+        volume: 0.55,
+      },
+    };
+  </script>
+
+  <!-- =========================================================================
+       🎵 Web Audio Polyphonic Music Box: 《Auld Lang Syne 友谊地久天长》 + SFX
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const NOTE_FREQ = {
+        F2: 87.31,
+        G2: 98.0,
+        A2: 110.0,
+        Bb2: 116.54,
+        C3: 130.81,
+        D3: 146.83,
+        E3: 164.81,
+        F3: 174.61,
+        G3: 196.0,
+        A3: 220.0,
+        Bb3: 233.08,
+        C4: 261.63,
+        D4: 293.66,
+        E4: 329.63,
+        F4: 349.23,
+        G4: 392.0,
+        A4: 440.0,
+        Bb4: 466.16,
+        C5: 523.25,
+        D5: 587.33,
+        E5: 659.25,
+        F5: 698.46,
+        G5: 783.99,
+        A5: 880.0,
+        Bb5: 932.33,
+        C6: 1046.5,
+        D6: 1174.66,
+        E6: 1318.51,
+        F6: 1396.91,
+        G6: 1567.98,
+      };
+
+      // Complete 16-bar "Auld Lang Syne 友谊地久天长" in F Major (4/4 time = 64 beats)
+      // Beat 0.0 is the iconic pickup (C4), Bar 1 downbeat is at Beat 1.0, seamlessly wrapping at Beat 64.0
+      // [startBeat, noteName, durationBeats, velocity]
+      const MELODY_EVENTS = [
+        // Pickup to Bar 1: Should
+        [0.0, 'C4', 1.0, 0.78],
+
+        // Bars 1-2: auld acquaintance be forgot
+        [1.0, 'F4', 1.5, 0.88],
+        [2.5, 'E4', 0.5, 0.72],
+        [3.0, 'F4', 1.0, 0.80],
+        [4.0, 'A4', 1.0, 0.84],
+
+        [5.0, 'G4', 1.5, 0.86],
+        [6.5, 'F4', 0.5, 0.72],
+        [7.0, 'G4', 1.0, 0.78],
+        [8.0, 'A4', 1.0, 0.82],
+
+        // Bars 3-4: and never brought to mind?
+        [9.0, 'F4', 1.5, 0.86],
+        [10.5, 'F4', 0.5, 0.74],
+        [11.0, 'A4', 1.0, 0.82],
+        [12.0, 'C5', 1.0, 0.88],
+
+        [13.0, 'D5', 3.0, 0.92],
+        [16.0, 'D5', 1.0, 0.82],
+
+        // Bars 5-6: Should auld acquaintance be forgot
+        [17.0, 'C5', 1.5, 0.90],
+        [18.5, 'A4', 0.5, 0.76],
+        [19.0, 'A4', 1.0, 0.82],
+        [20.0, 'F4', 1.0, 0.80],
+
+        [21.0, 'G4', 1.5, 0.86],
+        [22.5, 'F4', 0.5, 0.74],
+        [23.0, 'G4', 1.0, 0.80],
+        [24.0, 'A4', 1.0, 0.82],
+
+        // Bars 7-8: and days of auld lang syne!
+        [25.0, 'F4', 1.5, 0.84],
+        [26.5, 'D4', 0.5, 0.72],
+        [27.0, 'D4', 1.0, 0.78],
+        [28.0, 'C4', 1.0, 0.76],
+
+        [29.0, 'F4', 3.0, 0.88],
+        // Chorus pickup: For
+        [32.0, 'D5', 1.0, 0.84],
+
+        // Bars 9-10 (Chorus): auld lang syne, my dear
+        [33.0, 'C5', 1.5, 0.92],
+        [34.5, 'A4', 0.5, 0.78],
+        [35.0, 'A4', 1.0, 0.84],
+        [36.0, 'F4', 1.0, 0.82],
+
+        [37.0, 'G4', 1.5, 0.88],
+        [38.5, 'F4', 0.5, 0.74],
+        [39.0, 'G4', 1.0, 0.82],
+        [40.0, 'D5', 1.0, 0.88],
+
+        // Bars 11-12: for auld lang syne
+        [41.0, 'C5', 1.5, 0.92],
+        [42.5, 'A4', 0.5, 0.78],
+        [43.0, 'A4', 1.0, 0.84],
+        [44.0, 'C5', 1.0, 0.90],
+
+        [45.0, 'D5', 3.0, 0.95],
+        [48.0, 'F5', 1.0, 0.90],
+
+        // Bars 13-14: we'll take a cup o' kindness yet
+        [49.0, 'C5', 1.5, 0.92],
+        [50.5, 'A4', 0.5, 0.78],
+        [51.0, 'A4', 1.0, 0.84],
+        [52.0, 'F4', 1.0, 0.80],
+
+        [53.0, 'G4', 1.5, 0.86],
+        [54.5, 'F4', 0.5, 0.74],
+        [55.0, 'G4', 1.0, 0.80],
+        [56.0, 'A4', 1.0, 0.84],
+
+        // Bars 15-16: for auld lang syne!
+        [57.0, 'F4', 1.5, 0.86],
+        [58.5, 'D4', 0.5, 0.74],
+        [59.0, 'D4', 1.0, 0.78],
+        [60.0, 'C4', 1.0, 0.76],
+
+        [61.0, 'F4', 3.0, 0.90],
+        // Gentle celestial shimmer turnaround
+        [62.0, 'C5', 1.0, 0.36],
+        [63.0, 'A5', 1.0, 0.34],
+      ];
+
+      // 16 bars of gentle 4/4 arpeggio & warm pad harmony aligned to Bar 1..16 (downbeats at beat 1, 5, 9, ..., 61)
+      // Each bar: [n1, n2, n3, n4, padNotes]
+      const BAR_HARMONIES = [
+        ['F2', 'C3', 'A3', 'C4', ['F3', 'A3', 'C4']],       // Bar 1: F
+        ['C3', 'G3', 'E4', 'G3', ['C3', 'G3', 'Bb3']],      // Bar 2: C7
+        ['F2', 'C3', 'A3', 'C4', ['F3', 'A3', 'C4']],       // Bar 3: F
+        ['Bb2', 'F3', 'D4', 'F3', ['Bb2', 'F3', 'D4']],     // Bar 4: Bb
+        ['F2', 'C3', 'A3', 'C4', ['F3', 'A3', 'C4']],       // Bar 5: F
+        ['G2', 'D3', 'Bb3', 'C3', ['G2', 'D3', 'Bb3']],     // Bar 6: Gm7 -> C
+        ['D3', 'A3', 'F3', 'Bb3', ['D3', 'F3', 'A3']],      // Bar 7: Dm / Bb
+        ['F2', 'C3', 'A3', 'C4', ['F3', 'A3', 'C4']],       // Bar 8: F
+        ['F2', 'C3', 'A3', 'C4', ['F3', 'A3', 'C4']],       // Bar 9: F
+        ['C3', 'G3', 'Bb3', 'E3', ['C3', 'G3', 'Bb3']],     // Bar 10: C7
+        ['D3', 'A3', 'F4', 'A3', ['D3', 'A3', 'C4']],       // Bar 11: Dm7
+        ['Bb2', 'F3', 'D4', 'F3', ['Bb2', 'F3', 'D4']],     // Bar 12: Bb
+        ['F2', 'C3', 'A3', 'C4', ['F3', 'A3', 'C4']],       // Bar 13: F
+        ['C3', 'G3', 'E4', 'G3', ['C3', 'G3', 'Bb3']],      // Bar 14: C7
+        ['D3', 'A3', 'Bb3', 'G3', ['D3', 'F3', 'Bb3']],     // Bar 15: Dm -> Gm/C
+        ['F2', 'C3', 'A3', null, ['F3', 'A3', 'C4']],       // Bar 16: F (beat 4 reserved for pickup C4)
+      ];
+
+      function buildLoopEvents() {
+        const events = [];
+        for (const [beat, note, dur, vel] of MELODY_EVENTS) {
+          events.push({ beat, type: 'melody', note, dur, vel });
+        }
+        for (let bar = 0; bar < BAR_HARMONIES.length; bar++) {
+          const [n1, n2, n3, n4, pad] = BAR_HARMONIES[bar];
+          const baseBeat = 1 + bar * 4;
+          if (n1) events.push({ beat: baseBeat, type: 'arp', note: n1, dur: 2.2, vel: 0.42 });
+          if (n2) events.push({ beat: baseBeat + 1, type: 'arp', note: n2, dur: 1.8, vel: 0.34 });
+          if (n3) events.push({ beat: baseBeat + 2, type: 'arp', note: n3, dur: 1.8, vel: 0.32 });
+          if (n4) events.push({ beat: baseBeat + 3, type: 'arp', note: n4, dur: 1.6, vel: 0.30 });
+          if (pad) {
+            events.push({ beat: baseBeat, type: 'pad', notes: pad, dur: 3.9, vel: 0.16 });
+          }
+        }
+        events.sort((a, b) => a.beat - b.beat);
+        return events;
+      }
+
+      class CardAudio {
+        constructor(audioConfig) {
+          this.config = Object.assign(
+            { enabledByDefault: true, customBgmUrl: '', volume: 0.55 },
+            audioConfig || {}
+          );
+          this.ctx = null;
+          this.masterGain = null;
+          this.sfxGain = null;
+          this.bgmGain = null;
+          this.delaySend = null;
+
+          this.muted = !this.config.enabledByDefault;
+          this.started = false;
+          this.usingCustomMp3 = false;
+          this.htmlAudio = null;
+
+          this.bpm = 86;
+          this.secPerBeat = 60 / this.bpm;
+          this.loopBeats = 64;
+          this.events = buildLoopEvents();
+          this.eventCursor = 0;
+          this.loopOriginTime = 0;
+          this.schedulerId = null;
+
+          this._onVisibilityChange = this._handleVisibilityChange.bind(this);
+          document.addEventListener('visibilitychange', this._onVisibilityChange);
+        }
+
+        _ensureContext() {
+          if (this.ctx) return true;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          this.ctx = new AudioCtx();
+
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.muted ? 0.0001 : this.config.volume;
+          this.masterGain.connect(this.ctx.destination);
+
+          this.bgmGain = this.ctx.createGain();
+          this.bgmGain.gain.value = 0.85;
+          this.bgmGain.connect(this.masterGain);
+
+          this.sfxGain = this.ctx.createGain();
+          this.sfxGain.gain.value = 0.95;
+          this.sfxGain.connect(this.masterGain);
+
+          // Stereo feedback delay shimmer for celestial music-box spaciousness
+          const delayL = this.ctx.createDelay(1.0);
+          delayL.delayTime.value = 0.36;
+          const delayR = this.ctx.createDelay(1.0);
+          delayR.delayTime.value = 0.51;
+
+          const fbL = this.ctx.createGain();
+          fbL.gain.value = 0.28;
+          const fbR = this.ctx.createGain();
+          fbR.gain.value = 0.25;
+
+          const wetFilter = this.ctx.createBiquadFilter();
+          wetFilter.type = 'lowpass';
+          wetFilter.frequency.value = 2800;
+
+          const wetGain = this.ctx.createGain();
+          wetGain.gain.value = 0.34;
+
+          this.delaySend = this.ctx.createGain();
+          this.delaySend.gain.value = 0.56;
+
+          this.delaySend.connect(delayL);
+          this.delaySend.connect(delayR);
+          delayL.connect(fbL);
+          fbL.connect(delayR);
+          delayR.connect(fbR);
+          fbR.connect(delayL);
+
+          delayL.connect(wetFilter);
+          delayR.connect(wetFilter);
+          wetFilter.connect(wetGain);
+          wetGain.connect(this.masterGain);
+
+          return true;
+        }
+
+        unlockAndStart() {
+          if (!this._ensureContext()) return;
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          if (this.started) return;
+          this.started = true;
+
+          const customUrl = (this.config.customBgmUrl || '').trim();
+          if (customUrl) {
+            this._startCustomMp3(customUrl);
+          } else {
+            this._startMusicBox();
+          }
+        }
+
+        _startCustomMp3(url) {
+          try {
+            const audio = new Audio();
+            audio.src = url;
+            audio.loop = true;
+            audio.volume = this.muted ? 0 : this.config.volume;
+            this.htmlAudio = audio;
+            this.usingCustomMp3 = true;
+
+            const playPromise = audio.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => {
+                this.usingCustomMp3 = false;
+                this.htmlAudio = null;
+                this._startMusicBox();
+              });
+            }
+            audio.addEventListener(
+              'error',
+              () => {
+                if (this.usingCustomMp3) {
+                  this.usingCustomMp3 = false;
+                  this.htmlAudio = null;
+                  this._startMusicBox();
+                }
+              },
+              { once: true }
+            );
+          } catch (_err) {
+            this.usingCustomMp3 = false;
+            this._startMusicBox();
+          }
+        }
+
+        _startMusicBox() {
+          if (!this.ctx || this.schedulerId) return;
+          this.loopOriginTime = this.ctx.currentTime + 0.75;
+          this.eventCursor = 0;
+
+          const lookAheadSec = 0.22;
+          this.schedulerId = window.setInterval(() => {
+            if (!this.ctx || this.ctx.state !== 'running' || this.muted || this.usingCustomMp3) {
+              return;
+            }
+            const now = this.ctx.currentTime;
+            const horizon = now + lookAheadSec;
+
+            while (true) {
+              const ev = this.events[this.eventCursor];
+              const scheduledTime = this.loopOriginTime + ev.beat * this.secPerBeat;
+              if (scheduledTime > horizon) break;
+
+              if (scheduledTime >= now - 0.08) {
+                if (ev.type === 'melody') {
+                  this._triggerMusicBoxNote(
+                    NOTE_FREQ[ev.note],
+                    scheduledTime,
+                    ev.dur * this.secPerBeat,
+                    ev.vel * 0.22,
+                    true
+                  );
+                } else if (ev.type === 'arp') {
+                  this._triggerMusicBoxNote(
+                    NOTE_FREQ[ev.note],
+                    scheduledTime,
+                    ev.dur * this.secPerBeat,
+                    ev.vel * 0.15,
+                    false
+                  );
+                } else if (ev.type === 'pad') {
+                  this._triggerWarmPad(ev.notes, scheduledTime, ev.dur * this.secPerBeat, ev.vel * 0.13);
+                }
+              }
+
+              this.eventCursor += 1;
+              if (this.eventCursor >= this.events.length) {
+                this.eventCursor = 0;
+                this.loopOriginTime += this.loopBeats * this.secPerBeat;
+              }
+            }
+          }, 80);
+        }
+
+        _triggerMusicBoxNote(freq, startTime, duration, peakGain, isMelody) {
+          if (!freq || !this.ctx) return;
+          const ctx = this.ctx;
+          const noteGain = ctx.createGain();
+          const tail = Math.min(Math.max(duration * 1.2, 1.15), 3.1);
+
+          noteGain.gain.setValueAtTime(0.0001, startTime);
+          noteGain.gain.linearRampToValueAtTime(peakGain, startTime + 0.011);
+          noteGain.gain.exponentialRampToValueAtTime(peakGain * 0.28, startTime + 0.36);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + tail);
+
+          // Fundamental celesta sine
+          const osc1 = ctx.createOscillator();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, startTime);
+
+          // Crystalline 2nd harmonic
+          const osc2 = ctx.createOscillator();
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(freq * 2, startTime);
+          const g2 = ctx.createGain();
+          g2.gain.setValueAtTime(isMelody ? 0.17 : 0.08, startTime);
+          g2.gain.exponentialRampToValueAtTime(0.001, startTime + 0.46);
+
+          // Delicate music-box metallic tine ping
+          const osc3 = ctx.createOscillator();
+          osc3.type = 'sine';
+          osc3.frequency.setValueAtTime(freq * 5.2, startTime);
+          const g3 = ctx.createGain();
+          g3.gain.setValueAtTime(isMelody ? 0.072 : 0.028, startTime);
+          g3.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.055);
+
+          osc1.connect(noteGain);
+          osc2.connect(g2);
+          g2.connect(noteGain);
+          osc3.connect(g3);
+          g3.connect(noteGain);
+
+          noteGain.connect(this.bgmGain);
+          noteGain.connect(this.delaySend);
+
+          osc1.start(startTime);
+          osc2.start(startTime);
+          osc3.start(startTime);
+          osc1.stop(startTime + tail + 0.04);
+          osc2.stop(startTime + 0.5);
+          osc3.stop(startTime + 0.08);
+        }
+
+        _triggerWarmPad(noteNames, startTime, duration, peakGain) {
+          if (!this.ctx) return;
+          const ctx = this.ctx;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 640;
+
+          const padGain = ctx.createGain();
+          padGain.gain.setValueAtTime(0.0001, startTime);
+          padGain.gain.linearRampToValueAtTime(peakGain, startTime + 0.85);
+          padGain.gain.setValueAtTime(peakGain * 0.85, startTime + Math.max(0.95, duration - 1.0));
+          padGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.35);
+
+          filter.connect(padGain);
+          padGain.connect(this.bgmGain);
+
+          for (const name of noteNames) {
+            const freq = NOTE_FREQ[name];
+            if (!freq) continue;
+            const osc = ctx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startTime);
+            osc.connect(filter);
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.4);
+          }
+        }
+
+        _playChimeBell(freq, startTime, decay, gainVal) {
+          if (!this.ctx || this.muted || !freq) return;
+          const ctx = this.ctx;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, startTime);
+          g.gain.linearRampToValueAtTime(gainVal, startTime + 0.009);
+          g.gain.exponentialRampToValueAtTime(0.0001, startTime + decay);
+
+          const o1 = ctx.createOscillator();
+          o1.type = 'sine';
+          o1.frequency.setValueAtTime(freq, startTime);
+
+          const o2 = ctx.createOscillator();
+          o2.type = 'sine';
+          o2.frequency.setValueAtTime(freq * 2.99, startTime);
+          const g2 = ctx.createGain();
+          g2.gain.setValueAtTime(0.22, startTime);
+          g2.gain.exponentialRampToValueAtTime(0.0001, startTime + Math.min(0.28, decay * 0.4));
+
+          o1.connect(g);
+          o2.connect(g2);
+          g2.connect(g);
+          g.connect(this.sfxGain);
+          g.connect(this.delaySend);
+
+          o1.start(startTime);
+          o2.start(startTime);
+          o1.stop(startTime + decay + 0.04);
+          o2.stop(startTime + 0.35);
+        }
+
+        // Convergence harp glissando in F Major 9
+        playConverge() {
+          if (!this._ensureContext() || this.muted) return;
+          const t = this.ctx.currentTime + 0.05;
+          const notes = ['F4', 'A4', 'C5', 'E5', 'G5', 'A5', 'C6', 'F6'];
+          notes.forEach((n, idx) => {
+            this._playChimeBell(NOTE_FREQ[n], t + idx * 0.13, 1.9, 0.11 + idx * 0.01);
+          });
+        }
+
+        // 5 Star-chime triads harmonized with F Major
+        playOrnament(index) {
+          if (!this._ensureContext() || this.muted) return;
+          const t = this.ctx.currentTime + 0.01;
+          const triads = [
+            ['F5', 'A5', 'C6'],
+            ['G5', 'Bb5', 'D6'],
+            ['A5', 'C6', 'E6'],
+            ['Bb5', 'D6', 'F6'],
+            ['C6', 'F6', 'G6'],
+          ];
+          const chord = triads[index % triads.length];
+          chord.forEach((n, i) => {
+            this._playChimeBell(NOTE_FREQ[n], t + i * 0.085, 1.7, 0.135 - i * 0.015);
+          });
+        }
+
+        // Climax cascade on 5/5 beacons lit
+        playAllLit() {
+          if (!this._ensureContext() || this.muted) return;
+          const t = this.ctx.currentTime + 0.04;
+          const cascade = ['F5', 'A5', 'C6', 'D6', 'E6', 'F6', 'G6', 'C6'];
+          cascade.forEach((n, i) => {
+            this._playChimeBell(NOTE_FREQ[n], t + i * 0.092, 2.5, 0.155);
+          });
+        }
+
+        // Firework shimmer burst + crystalline sparkle bells
+        playFirework() {
+          if (!this._ensureContext() || this.muted) return;
+          const ctx = this.ctx;
+          const t = ctx.currentTime + 0.01;
+          const bufSize = Math.floor(ctx.sampleRate * 0.36);
+          const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.095));
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buf;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(2400, t);
+          filter.frequency.exponentialRampToValueAtTime(5600, t + 0.26);
+          filter.Q.value = 1.65;
+
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.06, t);
+          ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+
+          noise.connect(filter);
+          filter.connect(ng);
+          ng.connect(this.sfxGain);
+          noise.start(t);
+
+          const sparks = ['C6', 'D6', 'F6', 'G6'];
+          sparks.forEach((n, i) => {
+            this._playChimeBell(NOTE_FREQ[n], t + 0.055 + i * 0.055, 1.15, 0.082);
+          });
+        }
+
+        playLetterOpen() {
+          if (!this._ensureContext() || this.muted) return;
+          const t = this.ctx.currentTime + 0.01;
+          ['F5', 'A5', 'C6', 'F6'].forEach((n, i) => {
+            this._playChimeBell(NOTE_FREQ[n], t + i * 0.072, 1.55, 0.098);
+          });
+        }
+
+        toggleMute() {
+          this._ensureContext();
+          this.muted = !this.muted;
+          const targetVol = this.muted ? 0.0001 : this.config.volume;
+
+          if (this.masterGain && this.ctx) {
+            const now = this.ctx.currentTime;
+            this.masterGain.gain.cancelScheduledValues(now);
+            this.masterGain.gain.setTargetAtTime(targetVol, now, 0.08);
+          }
+
+          if (this.htmlAudio) {
+            this.htmlAudio.volume = this.muted ? 0 : this.config.volume;
+            if (!this.muted && this.htmlAudio.paused) {
+              this.htmlAudio.play().catch(() => {});
+            }
+          }
+
+          if (!this.muted && this.ctx) {
+            if (this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+            if (!this.usingCustomMp3) {
+              this.loopOriginTime =
+                this.ctx.currentTime + 0.15 - this.events[this.eventCursor].beat * this.secPerBeat;
+            }
+          }
+
+          return this.muted;
+        }
+
+        isMuted() {
+          return this.muted;
+        }
+
+        _handleVisibilityChange() {
+          if (!this.started) return;
+          if (document.hidden) {
+            if (this.ctx && this.ctx.state === 'running') {
+              this.ctx.suspend().catch(() => {});
+            }
+            if (this.htmlAudio && !this.htmlAudio.paused) {
+              this.htmlAudio.pause();
+            }
+          } else if (!this.muted) {
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+              if (!this.usingCustomMp3) {
+                this.loopOriginTime =
+                  this.ctx.currentTime + 0.15 - this.events[this.eventCursor].beat * this.secPerBeat;
+              }
+            }
+            if (this.htmlAudio && this.htmlAudio.paused) {
+              this.htmlAudio.play().catch(() => {});
+            }
+          }
+        }
+      }
+
+      window.CardAudio = CardAudio;
+    })();
+  </script>
+
+  <!-- =========================================================================
+       🌌 3D Engine: 流金星晷 · 跨年祈愿星塔 (Celestial Astral Wish Spire & Armillary)
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const THREE = window.THREE;
+
+      const SPIRE_BOTTOM_Y = -5.1;
+      const SPIRE_HEIGHT = 10.6;
+      const SPIRE_TOP_Y = SPIRE_BOTTOM_Y + SPIRE_HEIGHT; // +5.5
+      const BASE_RADIUS = 3.72;
+
+      // 5 architectural celestial terrace heights along the spire
+      const TERRACE_HEIGHTS = [0.06, 0.24, 0.44, 0.64, 0.82];
+
+      function createGlowTexture(innerColor, midColor, outerColor) {
+        const size = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const c = size / 2;
+        const grad = ctx.createRadialGradient(c, c, 0, c, c, c);
+        grad.addColorStop(0.0, innerColor || 'rgba(255, 250, 236, 1.0)');
+        grad.addColorStop(0.24, midColor || 'rgba(246, 211, 132, 0.72)');
+        grad.addColorStop(0.58, outerColor || 'rgba(100, 232, 255, 0.16)');
+        grad.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      function createStarFlareTexture() {
+        const size = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const c = size / 2;
+
+        const grad = ctx.createRadialGradient(c, c, 0, c, c, c);
+        grad.addColorStop(0, 'rgba(255, 253, 244, 1)');
+        grad.addColorStop(0.18, 'rgba(246, 211, 132, 0.78)');
+        grad.addColorStop(0.46, 'rgba(100, 232, 255, 0.24)');
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        // Crisp 4-point dawn star cross flare
+        ctx.save();
+        ctx.translate(c, c);
+        for (let i = 0; i < 2; i++) {
+          ctx.rotate((Math.PI / 2) * i);
+          const beam = ctx.createLinearGradient(-c, 0, c, 0);
+          beam.addColorStop(0, 'rgba(100, 232, 255, 0)');
+          beam.addColorStop(0.42, 'rgba(246, 211, 132, 0.36)');
+          beam.addColorStop(0.5, 'rgba(255, 253, 246, 0.94)');
+          beam.addColorStop(0.58, 'rgba(246, 211, 132, 0.36)');
+          beam.addColorStop(1, 'rgba(100, 232, 255, 0)');
+          ctx.fillStyle = beam;
+          ctx.fillRect(-c, -1.5, size, 3.0);
+        }
+        ctx.restore();
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      function spireEnvelopeRadius(hNorm) {
+        const clamped = Math.max(0, Math.min(1, hNorm));
+        // Graceful concave architectural spire curve
+        const taper = BASE_RADIUS * Math.pow(1.0 - clamped, 1.12) + 0.14 * (1.0 - clamped);
+        // Subtle celestial observatory gallery ledges
+        let terraceFlare = 0;
+        for (let i = 0; i < TERRACE_HEIGHTS.length; i++) {
+          const d = (clamped - TERRACE_HEIGHTS[i]) / 0.026;
+          terraceFlare += Math.exp(-d * d) * 0.25 * (1.0 - clamped * 0.42);
+        }
+        return taper + terraceFlare;
+      }
+
+      class AstralSpireScene {
+        constructor(container, config, callbacks) {
+          this.container = container;
+          this.config = config;
+          this.callbacks = callbacks || {};
+
+          this.isMobile =
+            window.innerWidth < 768 ||
+            (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+          this.clock = new THREE.Clock();
+          this.elapsed = 0;
+
+          // Multi-stage animation state
+          this.phase = 'intro'; // 'intro' | 'converging' | 'ready'
+          this.assembleProgress = 0;
+          this.assembleStartTime = 0;
+          this.assembleDuration = 3.6;
+          this.assembleDoneNotified = false;
+          this.climaxWave = -0.3;
+          this.climaxActive = false;
+          this.modalPaused = false;
+
+          // Pointer & raycast state
+          this.raycaster = new THREE.Raycaster();
+          this.pointerNdc = new THREE.Vector2(-10, -10);
+          this.pointerWorldTarget = new THREE.Vector3(0, 0, 0);
+          this.pointerWorldCurrent = new THREE.Vector3(0, 0, 0);
+          this.pointerStrengthTarget = 0;
+          this.pointerStrengthCurrent = 0;
+          this.hoveredOrnamentIndex = -1;
+          this.hoveredTopStar = false;
+
+          // Smooth camera focus tween
+          this.cameraFocus = null;
+
+          // Transient effects
+          this.bursts = [];
+          this.cometTrails = [];
+          this.fireworks = [];
+
+          // 3D Armillary & Beacons
+          this.armillaryEntries = [];
+          this.ornamentEntries = [];
+          this.interactiveTargets = [];
+
+          this._initRenderer();
+          this._initSceneAndLights();
+          this._initBackdropAndStars();
+          this._initSpireParticles();
+          this._initClockworkDial();
+          this._initArmillaryRings();
+          this._initDawnStar();
+          this._initAstralBeacons();
+          this._initChampagneMotes();
+          this._initPointerCone();
+          this._initControlsAndEvents();
+
+          this.updateCameraFraming(true);
+          this._animate = this._animate.bind(this);
+          this.rafId = requestAnimationFrame(this._animate);
+        }
+
+        _initRenderer() {
+          const w = this.container.clientWidth || window.innerWidth;
+          const h = this.container.clientHeight || window.innerHeight;
+
+          this.renderer = new THREE.WebGLRenderer({
+            antialias: false,
+            alpha: false,
+            powerPreference: 'high-performance',
+          });
+          this.renderer.setSize(w, h);
+          this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          this.renderer.toneMappingExposure = 1.04;
+          this.renderer.setClearColor(0x040816, 1);
+
+          this.container.appendChild(this.renderer.domElement);
+
+          this.scene = new THREE.Scene();
+          this.scene.fog = new THREE.FogExp2(0x040816, 0.015);
+
+          this.camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 180);
+          this.camera.position.set(0, 1.75, 18.2);
+
+          // Calibrated UnrealBloomPass (0.46, 0.36, 0.42) — jewel-toned glow, zero whiteout
+          this.useComposer = false;
+          try {
+            this.composer = new THREE.EffectComposer(this.renderer);
+            const renderPass = new THREE.RenderPass(this.scene, this.camera);
+            this.bloomPass = new THREE.UnrealBloomPass(
+              new THREE.Vector2(w, h),
+              0.46,
+              0.36,
+              0.42
+            );
+            const outputPass = new THREE.OutputPass();
+            this.composer.addPass(renderPass);
+            this.composer.addPass(this.bloomPass);
+            this.composer.addPass(outputPass);
+            this.useComposer = true;
+          } catch (_err) {
+            this.useComposer = false;
+          }
+        }
+
+        _initSceneAndLights() {
+          const ambient = new THREE.AmbientLight(0xcbdcff, 0.55);
+          this.scene.add(ambient);
+
+          this.coreLight = new THREE.PointLight(0xf6d384, 0.0, 22, 1.5);
+          this.coreLight.position.set(0, 0.5, 0);
+          this.scene.add(this.coreLight);
+
+          this.topStarLight = new THREE.PointLight(0xffe7b2, 0.0, 18, 1.6);
+          this.topStarLight.position.set(0, SPIRE_TOP_Y + 0.5, 0);
+          this.scene.add(this.topStarLight);
+
+          const auroraRim = new THREE.DirectionalLight(0x64e8ff, 0.52);
+          auroraRim.position.set(-8, 10, -10);
+          this.scene.add(auroraRim);
+
+          const violetRim = new THREE.DirectionalLight(0xb993ff, 0.32);
+          violetRim.position.set(9, -4, -8);
+          this.scene.add(violetRim);
+
+          this.glowTexGold = createGlowTexture(
+            'rgba(255, 251, 238, 1)',
+            'rgba(246, 211, 132, 0.72)',
+            'rgba(196, 149, 66, 0.14)'
+          );
+          this.glowTexCyan = createGlowTexture(
+            'rgba(240, 253, 255, 1)',
+            'rgba(100, 232, 255, 0.74)',
+            'rgba(48, 148, 220, 0.15)'
+          );
+          this.starFlareTex = createStarFlareTexture();
+        }
+
+        _initBackdropAndStars() {
+          // Deep midnight sapphire gradient sky sphere with subtle aurora horizon
+          const skyGeo = new THREE.SphereGeometry(95, 24, 16);
+          const skyMat = new THREE.ShaderMaterial({
+            side: THREE.BackSide,
+            depthWrite: false,
+            uniforms: {
+              uTopColor: { value: new THREE.Color(0x020510) },
+              uMidColor: { value: new THREE.Color(0x0a1634) },
+              uBottomColor: { value: new THREE.Color(0x040816) },
+            },
+            vertexShader: `
+              varying vec3 vWorldPos;
+              void main() {
+                vec4 wp = modelMatrix * vec4(position, 1.0);
+                vWorldPos = wp.xyz;
+                gl_Position = projectionMatrix * viewMatrix * wp;
+              }
+            `,
+            fragmentShader: `
+              uniform vec3 uTopColor;
+              uniform vec3 uMidColor;
+              uniform vec3 uBottomColor;
+              varying vec3 vWorldPos;
+              void main() {
+                vec3 dir = normalize(vWorldPos);
+                float h = dir.y;
+                vec3 col = h >= 0.0
+                  ? mix(uMidColor, uTopColor, smoothstep(0.0, 0.72, h))
+                  : mix(uMidColor, uBottomColor, smoothstep(0.0, 0.58, -h));
+                // Subtle distant twilight aurora veil near horizon
+                float veil = exp(-pow((h - 0.12) * 5.2, 2.0)) * (0.5 + 0.5 * sin(dir.x * 4.5 + dir.z * 3.0));
+                col += vec3(0.02, 0.06, 0.10) * veil * 0.45;
+                gl_FragColor = vec4(col, 1.0);
+              }
+            `,
+          });
+          this.scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+          // Distant twinkling starfield
+          const starCount = this.isMobile ? 480 : 860;
+          const positions = new Float32Array(starCount * 3);
+          const colors = new Float32Array(starCount * 3);
+          const sizes = new Float32Array(starCount);
+          const phases = new Float32Array(starCount);
+
+          const palette = [
+            new THREE.Color(0xeef4ff),
+            new THREE.Color(0xf6d384),
+            new THREE.Color(0x64e8ff),
+            new THREE.Color(0xb993ff),
+          ];
+
+          for (let i = 0; i < starCount; i++) {
+            const r = 38 + Math.random() * 44;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+            positions[i * 3 + 1] = r * Math.cos(phi) * 0.76 + 4;
+            positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+
+            const col = palette[i % palette.length];
+            colors[i * 3] = col.r;
+            colors[i * 3 + 1] = col.g;
+            colors[i * 3 + 2] = col.b;
+            sizes[i] = 0.8 + Math.random() * 1.4;
+            phases[i] = Math.random() * Math.PI * 2;
+          }
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          geo.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
+          geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+          geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+
+          this.starfieldMat = new THREE.ShaderMaterial({
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            uniforms: {
+              uTime: { value: 0 },
+              uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+            },
+            vertexShader: `
+              attribute vec3 aColor;
+              attribute float aSize;
+              attribute float aPhase;
+              uniform float uTime;
+              uniform float uPixelRatio;
+              varying vec3 vColor;
+              varying float vAlpha;
+              void main() {
+                vColor = aColor;
+                float twinkle = 0.42 + 0.58 * sin(uTime * 1.45 + aPhase);
+                vAlpha = twinkle * 0.58;
+                vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+                gl_PointSize = clamp(aSize * uPixelRatio * (54.0 / max(-mvPos.z, 1.0)), 1.0, 5.2);
+                gl_Position = projectionMatrix * mvPos;
+              }
+            `,
+            fragmentShader: `
+              varying vec3 vColor;
+              varying float vAlpha;
+              void main() {
+                vec2 uv = gl_PointCoord - 0.5;
+                float d = length(uv);
+                if (d > 0.5) discard;
+                float glow = exp(-d * d * 28.0);
+                gl_FragColor = vec4(vColor, glow * vAlpha);
+              }
+            `,
+          });
+
+          this.starfield = new THREE.Points(geo, this.starfieldMat);
+          this.scene.add(this.starfield);
+        }
+
+        _initSpireParticles() {
+          // ~11,500 spire particles desktop / ~6,800 mobile + triple ascending helices + subtle meridian core
+          const spireCount = this.isMobile ? 6800 : 11500;
+          const helixCount = this.isMobile ? 2700 : 4600;
+          const coreCount = this.isMobile ? 420 : 700;
+          const total = spireCount + helixCount + coreCount;
+
+          const positions = new Float32Array(total * 3);
+          const scatterPos = new Float32Array(total * 3);
+          const colors = new Float32Array(total * 3);
+          const sizes = new Float32Array(total);
+          const phases = new Float32Array(total);
+          const heightNorms = new Float32Array(total);
+          const types = new Float32Array(total);
+
+          const cSapphireDeep = new THREE.Color(0x0f326e);
+          const cCeruleanMid = new THREE.Color(0x2169bf);
+          const cAuroraCyan = new THREE.Color(0x52dcff);
+          const cChampagne = new THREE.Color(0xf6d384);
+          const cGoldWarm = new THREE.Color(0xdba549);
+          const cPlatinum = new THREE.Color(0xeef4ff);
+          const cViolet = new THREE.Color(0xb993ff);
+          const tmpColor = new THREE.Color();
+
+          let idx = 0;
+
+          const assignScatter = (i3, h) => {
+            const arm = Math.random() * Math.PI * 2;
+            const dist = 6.8 + Math.pow(Math.random(), 0.72) * 20.5;
+            const ySpread = (Math.random() - 0.5) * 14.5 + (h - 0.5) * 3.0;
+            scatterPos[i3] = Math.cos(arm) * dist;
+            scatterPos[i3 + 1] = ySpread;
+            scatterPos[i3 + 2] = Math.sin(arm) * dist;
+          };
+
+          // Layer A: Architectural Fluted Astral Spire Body
+          for (let i = 0; i < spireCount; i++, idx++) {
+            const i3 = idx * 3;
+            // Balanced density so lower pedestal and slender upper spire both read crisply
+            const h = 1.0 - Math.pow(Math.random(), 0.58);
+            const envR = spireEnvelopeRadius(h);
+
+            // 18% of spire particles form crisp 8-fold vertical architectural ribs & gallery rings
+            let angle = Math.random() * Math.PI * 2;
+            let shellBias = Math.pow(Math.random(), 0.36);
+            let isRibOrRing = false;
+
+            if (i % 6 === 0) {
+              // Vertical fluted meridian ribs (8 ribs spiraling very slightly upward)
+              const ribIdx = i % 8;
+              angle = (ribIdx / 8) * Math.PI * 2 + h * 0.42 + (Math.random() - 0.5) * 0.055;
+              shellBias = 0.94 + Math.random() * 0.06;
+              isRibOrRing = true;
+            } else if (i % 11 === 0) {
+              // Luminous horizontal terrace crowns
+              const tIdx = i % TERRACE_HEIGHTS.length;
+              const hRing = TERRACE_HEIGHTS[tIdx] + (Math.random() - 0.5) * 0.012;
+              const rRing = spireEnvelopeRadius(hRing) * (0.94 + Math.random() * 0.1);
+              positions[i3] = Math.cos(angle) * rRing;
+              positions[i3 + 1] = SPIRE_BOTTOM_Y + hRing * SPIRE_HEIGHT;
+              positions[i3 + 2] = Math.sin(angle) * rRing;
+              assignScatter(i3, hRing);
+
+              tmpColor.lerpColors(cChampagne, cAuroraCyan, tIdx % 2 === 0 ? 0.25 : 0.72);
+              tmpColor.multiplyScalar(0.84);
+              colors[i3] = tmpColor.r;
+              colors[i3 + 1] = tmpColor.g;
+              colors[i3 + 2] = tmpColor.b;
+
+              sizes[idx] = 1.45 + Math.random() * 1.25;
+              phases[idx] = Math.random() * Math.PI * 2;
+              heightNorms[idx] = hRing;
+              types[idx] = 0.0;
+              continue;
+            }
+
+            // 8-fold architectural fluting modulation
+            const flute = 1.0 + 0.075 * Math.cos(angle * 8.0 - h * 3.36) * (1.0 - h * 0.35);
+            const r = envR * flute * (0.26 + 0.74 * shellBias);
+            const y = SPIRE_BOTTOM_Y + h * SPIRE_HEIGHT;
+
+            positions[i3] = Math.cos(angle) * r;
+            positions[i3 + 1] = y;
+            positions[i3 + 2] = Math.sin(angle) * r;
+
+            assignScatter(i3, h);
+
+            const roll = Math.random();
+            if (isRibOrRing) {
+              tmpColor.lerpColors(cChampagne, cPlatinum, Math.random() * 0.55);
+            } else if (roll < 0.38) {
+              tmpColor.lerpColors(cSapphireDeep, cCeruleanMid, Math.random());
+            } else if (roll < 0.64) {
+              tmpColor.lerpColors(cCeruleanMid, cAuroraCyan, Math.random() * (0.55 + h * 0.45));
+            } else if (roll < 0.84) {
+              tmpColor.lerpColors(cGoldWarm, cChampagne, Math.random());
+            } else if (roll < 0.93) {
+              tmpColor.lerpColors(cViolet, cAuroraCyan, Math.random() * 0.5);
+            } else {
+              tmpColor.copy(cPlatinum);
+            }
+
+            // Keep colors jewel-toned with crisp depth contrast
+            tmpColor.multiplyScalar(0.58 + 0.34 * shellBias);
+
+            colors[i3] = tmpColor.r;
+            colors[i3 + 1] = tmpColor.g;
+            colors[i3 + 2] = tmpColor.b;
+
+            sizes[idx] = (roll > 0.91 || isRibOrRing ? 1.85 : 1.1) + Math.random() * 1.35;
+            phases[idx] = Math.random() * Math.PI * 2;
+            heightNorms[idx] = h;
+            types[idx] = 0.0;
+          }
+
+          // Layer B: Triple Ascending Champagne-Gold & Aurora-Cyan Stardust Helices
+          for (let i = 0; i < helixCount; i++, idx++) {
+            const i3 = idx * 3;
+            const strand = i % 3; // 3 helices offset by 120 deg
+            const t = i / helixCount;
+            const h = Math.min(0.988, Math.max(0.012, t + (Math.random() - 0.5) * 0.014));
+            const turns = 3.45;
+            const baseAngle = h * Math.PI * 2 * turns + (strand * Math.PI * 2) / 3;
+
+            const envR = spireEnvelopeRadius(h) * 1.07;
+            const r = envR + (Math.random() - 0.5) * 0.24;
+            const y = SPIRE_BOTTOM_Y + h * SPIRE_HEIGHT + (Math.random() - 0.5) * 0.20;
+
+            positions[i3] = Math.cos(baseAngle) * r;
+            positions[i3 + 1] = y;
+            positions[i3 + 2] = Math.sin(baseAngle) * r;
+
+            assignScatter(i3, h);
+
+            if (strand === 1) {
+              // Aurora Ice-Cyan & Twilight Violet helix
+              tmpColor.lerpColors(cAuroraCyan, cViolet, Math.pow(Math.random(), 1.35) * 0.55);
+              tmpColor.multiplyScalar(0.84);
+            } else {
+              // Champagne Gold & Starlight Platinum helices
+              tmpColor.lerpColors(cGoldWarm, cChampagne, Math.random());
+              if (Math.random() > 0.72) tmpColor.lerp(cPlatinum, 0.5);
+              tmpColor.multiplyScalar(0.86);
+            }
+
+            colors[i3] = tmpColor.r;
+            colors[i3 + 1] = tmpColor.g;
+            colors[i3 + 2] = tmpColor.b;
+
+            sizes[idx] = 1.4 + Math.random() * 1.65;
+            phases[idx] = Math.random() * Math.PI * 2;
+            heightNorms[idx] = h;
+            types[idx] = 1.0;
+          }
+
+          // Layer C: Slender Luminous Meridian Axis Core (moderate alpha 0.08)
+          for (let i = 0; i < coreCount; i++, idx++) {
+            const i3 = idx * 3;
+            const h = Math.random() * 0.96;
+            const maxR = BASE_RADIUS * (1.0 - h) * 0.24 + 0.08;
+            const r = Math.random() * maxR;
+            const angle = Math.random() * Math.PI * 2;
+
+            positions[i3] = Math.cos(angle) * r;
+            positions[i3 + 1] = SPIRE_BOTTOM_Y + h * SPIRE_HEIGHT;
+            positions[i3 + 2] = Math.sin(angle) * r;
+
+            assignScatter(i3, h);
+
+            tmpColor.lerpColors(cChampagne, cAuroraCyan, Math.random() * 0.55);
+            tmpColor.multiplyScalar(0.62);
+            colors[i3] = tmpColor.r;
+            colors[i3 + 1] = tmpColor.g;
+            colors[i3 + 2] = tmpColor.b;
+
+            sizes[idx] = 1.9 + Math.random() * 1.6;
+            phases[idx] = Math.random() * Math.PI * 2;
+            heightNorms[idx] = h;
+            types[idx] = 2.0;
+          }
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          geo.setAttribute('aScatterPos', new THREE.BufferAttribute(scatterPos, 3));
+          geo.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
+          geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+          geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+          geo.setAttribute('aHeightNorm', new THREE.BufferAttribute(heightNorms, 1));
+          geo.setAttribute('aType', new THREE.BufferAttribute(types, 1));
+
+          this.spireMaterial = new THREE.ShaderMaterial({
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            uniforms: {
+              uTime: { value: 0 },
+              uAssemble: { value: 0 },
+              uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+              uPointerWorld: { value: new THREE.Vector3(0, 0, 0) },
+              uPointerActive: { value: 0 },
+              uClimaxWave: { value: -0.3 },
+            },
+            vertexShader: `
+              attribute vec3 aScatterPos;
+              attribute vec3 aColor;
+              attribute float aSize;
+              attribute float aPhase;
+              attribute float aHeightNorm;
+              attribute float aType;
+
+              uniform float uTime;
+              uniform float uAssemble;
+              uniform float uPixelRatio;
+              uniform vec3 uPointerWorld;
+              uniform float uPointerActive;
+              uniform float uClimaxWave;
+
+              varying vec3 vColor;
+              varying float vAlpha;
+              varying float vSparkle;
+
+              void main() {
+                // Stagger convergence smoothly from pedestal (0) to dawn apex (1)
+                float delay = aHeightNorm * 0.42;
+                float p = smoothstep(delay, delay + 0.56, uAssemble);
+                float ease = 1.0 - pow(1.0 - p, 3.0);
+
+                // Drifting cosmic galaxy before convergence
+                float driftAng = uTime * 0.08 + aPhase * 0.25;
+                float cd = cos(driftAng);
+                float sd = sin(driftAng);
+                vec3 driftedScatter = vec3(
+                  aScatterPos.x * cd - aScatterPos.z * sd,
+                  aScatterPos.y + sin(uTime * 0.45 + aPhase) * 0.45,
+                  aScatterPos.x * sd + aScatterPos.z * cd
+                );
+
+                // Spiral convergence vortex
+                float swirl = (1.0 - ease) * 7.2 * (0.4 + 0.6 * uAssemble);
+                float cs = cos(swirl);
+                float ss = sin(swirl);
+                vec3 pos = mix(driftedScatter, position, ease);
+                pos.xz = mat2(cs, -ss, ss, cs) * pos.xz;
+
+                // Subtle celestial breathing & harmonic shimmer after assembled
+                float sway = ease * 0.036 * (0.25 + aHeightNorm);
+                pos.x += sin(uTime * 0.95 + aPhase + aHeightNorm * 4.2) * sway;
+                pos.z += cos(uTime * 0.85 + aPhase + aHeightNorm * 3.8) * sway;
+
+                // GPU Stardust Ripple on pointer brush across spire
+                float rippleBoost = 0.0;
+                if (uPointerActive > 0.005 && ease > 0.8) {
+                  vec3 diff = pos - uPointerWorld;
+                  float dist = length(diff);
+                  float radius = 1.9;
+                  if (dist < radius) {
+                    float f = (1.0 - dist / radius);
+                    float f2 = f * f * uPointerActive * ease;
+                    vec3 radial = normalize(diff + vec3(0.0001));
+                    vec3 tangent = normalize(vec3(-radial.z, 0.4, radial.x));
+                    pos += (radial * 0.30 + tangent * 0.46) * f2;
+                    rippleBoost = f2;
+                  }
+                }
+
+                // Aurora shockwave sweeping upward when 5/5 beacons are lit
+                float waveDist = abs(aHeightNorm - uClimaxWave);
+                float climaxBoost = smoothstep(0.19, 0.0, waveDist) * step(0.0, uClimaxWave) * step(uClimaxWave, 1.18);
+
+                // Twinkle & triple-helix upward light current
+                float twinkle = 0.62 + 0.38 * sin(uTime * (1.85 + aType * 0.65) + aPhase);
+                float helixFlow = 0.0;
+                if (aType > 0.5 && aType < 1.5) {
+                  helixFlow = pow(0.5 + 0.5 * sin(aHeightNorm * 24.0 - uTime * 2.8 + aPhase * 0.3), 2.5);
+                }
+
+                vec3 col = aColor;
+                vec3 highlightCol = mix(vec3(0.98, 0.88, 0.62), vec3(0.46, 0.92, 1.0), climaxBoost * 0.72 + rippleBoost * 0.45);
+                col = mix(col, highlightCol, clamp(helixFlow * 0.50 + rippleBoost * 0.72 + climaxBoost * 0.86, 0.0, 1.0));
+
+                float sizeMul = 1.0 + helixFlow * 0.26 + rippleBoost * 0.52 + climaxBoost * 0.62;
+                // Strictly calibrated moderate alpha: core 0.08, helices 0.48, spire body 0.38
+                float baseAlpha = aType > 1.5 ? 0.08 : (aType > 0.5 ? 0.48 : 0.38);
+                float introScale = mix(0.62, 1.0, ease);
+
+                vColor = col;
+                vAlpha = baseAlpha * twinkle * introScale * (1.0 + rippleBoost * 0.42 + climaxBoost * 0.48);
+                vSparkle = clamp(helixFlow * 0.75 + rippleBoost + climaxBoost + (aSize > 2.4 ? 0.38 : 0.0), 0.0, 1.0);
+
+                vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+                // Calibrated perspective scale (36-40) clamped to 1.5..15.0 * uPixelRatio
+                float pointScale = aType > 1.5 ? 40.0 : 36.5;
+                gl_PointSize = clamp(aSize * sizeMul * uPixelRatio * (pointScale / max(-mvPosition.z, 1.0)), 1.5, 15.0 * uPixelRatio);
+                gl_Position = projectionMatrix * mvPosition;
+              }
+            `,
+            fragmentShader: `
+              varying vec3 vColor;
+              varying float vAlpha;
+              varying float vSparkle;
+
+              void main() {
+                vec2 uv = gl_PointCoord - 0.5;
+                float d = length(uv);
+                if (d > 0.5) discard;
+
+                // Crisp Gaussian core (exp(-d*d*46.0)) prevents washout
+                float core = exp(-d * d * 46.0);
+                float halo = exp(-d * d * 15.0) * 0.32;
+
+                // Subtle 4-point star glint on highlight particles
+                float crossH = exp(-abs(uv.y) * 32.0) * exp(-abs(uv.x) * 6.5);
+                float crossV = exp(-abs(uv.x) * 32.0) * exp(-abs(uv.y) * 6.5);
+                float starGlint = (crossH + crossV) * 0.30 * vSparkle;
+
+                float intensity = core + halo + starGlint;
+                vec3 finalCol = vColor * (0.78 + core * 0.46);
+                gl_FragColor = vec4(finalCol, clamp(intensity * vAlpha, 0.0, 0.86));
+              }
+            `,
+          });
+
+          this.spirePoints = new THREE.Points(geo, this.spireMaterial);
+          this.scene.add(this.spirePoints);
+        }
+
+        _initClockworkDial() {
+          // 12-Hour Clockwork Stardust Dial on y = -5.25 (concentric counter-rotating rings + 12 luminous hour spokes)
+          const ringPointsCount = this.isMobile ? 900 : 1650;
+          const spokePointsCount = this.isMobile ? 480 : 840; // 12 spokes
+          const total = ringPointsCount + spokePointsCount;
+
+          const positions = new Float32Array(total * 3);
+          const colors = new Float32Array(total * 3);
+          const radii = new Float32Array(total);
+          const angles = new Float32Array(total);
+          const dirs = new Float32Array(total); // +1 / -1 rotation direction, 0 for static hour spokes
+          const sizes = new Float32Array(total);
+
+          const cGold = new THREE.Color(0xf6d384);
+          const cPlatinum = new THREE.Color(0xeef4ff);
+          const cCyan = new THREE.Color(0x64e8ff);
+          const cViolet = new THREE.Color(0xb993ff);
+          const tmp = new THREE.Color();
+
+          const ringRadii = [1.35, 2.35, 3.45, 4.45, 5.45, 6.35];
+          const dialY = SPIRE_BOTTOM_Y - 0.15; // -5.25
+          let idx = 0;
+
+          // Concentric rotating horological rings
+          for (let i = 0; i < ringPointsCount; i++, idx++) {
+            const ringIdx = i % ringRadii.length;
+            const r = ringRadii[ringIdx] + (Math.random() - 0.5) * 0.14;
+            const ang = Math.random() * Math.PI * 2;
+
+            positions[idx * 3] = Math.cos(ang) * r;
+            positions[idx * 3 + 1] = dialY + (Math.random() - 0.5) * 0.04;
+            positions[idx * 3 + 2] = Math.sin(ang) * r;
+
+            if (ringIdx % 2 === 0) {
+              tmp.lerpColors(cGold, cPlatinum, Math.random() * 0.45);
+            } else {
+              tmp.lerpColors(cCyan, cViolet, Math.random() * 0.35);
+            }
+            tmp.multiplyScalar(0.82);
+
+            colors[idx * 3] = tmp.r;
+            colors[idx * 3 + 1] = tmp.g;
+            colors[idx * 3 + 2] = tmp.b;
+
+            radii[idx] = r;
+            angles[idx] = ang;
+            dirs[idx] = ringIdx % 2 === 0 ? 1.0 : -1.0;
+            sizes[idx] = 1.05 + Math.random() * 0.85;
+          }
+
+          // 12 Luminous Radial Hour-Tick Spokes symbolizing 00:00 midnight into 2027
+          const perSpoke = Math.floor(spokePointsCount / 12);
+          for (let hour = 0; hour < 12; hour++) {
+            const spokeAngle = (hour / 12) * Math.PI * 2;
+            const isCardinal = hour % 3 === 0;
+            const rStart = isCardinal ? 3.25 : 4.25;
+            const rEnd = isCardinal ? 6.85 : 6.42;
+
+            for (let k = 0; k < perSpoke && idx < total; k++, idx++) {
+              const frac = k / Math.max(1, perSpoke - 1);
+              const r = THREE.MathUtils.lerp(rStart, rEnd, frac);
+              const jitterAng = spokeAngle + (Math.random() - 0.5) * (isCardinal ? 0.018 : 0.012);
+
+              positions[idx * 3] = Math.cos(jitterAng) * r;
+              positions[idx * 3 + 1] = dialY + 0.02;
+              positions[idx * 3 + 2] = Math.sin(jitterAng) * r;
+
+              if (isCardinal) {
+                tmp.lerpColors(cGold, cPlatinum, frac * 0.55);
+              } else {
+                tmp.lerpColors(cCyan, cGold, frac * 0.5);
+              }
+              tmp.multiplyScalar(isCardinal ? 0.94 : 0.82);
+
+              colors[idx * 3] = tmp.r;
+              colors[idx * 3 + 1] = tmp.g;
+              colors[idx * 3 + 2] = tmp.b;
+
+              radii[idx] = r;
+              angles[idx] = jitterAng;
+              dirs[idx] = 0.0; // Fixed clockwork ticks
+              sizes[idx] = isCardinal ? 1.45 + frac * 0.55 : 1.15 + frac * 0.4;
+            }
+          }
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          geo.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
+          geo.setAttribute('aRadius', new THREE.BufferAttribute(radii, 1));
+          geo.setAttribute('aAngle', new THREE.BufferAttribute(angles, 1));
+          geo.setAttribute('aDir', new THREE.BufferAttribute(dirs, 1));
+          geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+
+          this.dialMaterial = new THREE.ShaderMaterial({
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            uniforms: {
+              uTime: { value: 0 },
+              uReveal: { value: 0 },
+              uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+            },
+            vertexShader: `
+              attribute vec3 aColor;
+              attribute float aRadius;
+              attribute float aAngle;
+              attribute float aDir;
+              attribute float aSize;
+
+              uniform float uTime;
+              uniform float uReveal;
+              uniform float uPixelRatio;
+
+              varying vec3 vColor;
+              varying float vAlpha;
+
+              void main() {
+                float rot = aAngle + aDir * uTime * 0.14;
+                vec3 pos = vec3(cos(rot) * aRadius, position.y, sin(rot) * aRadius);
+
+                // Subtle radial breath & sweeping 00:00 midnight meridian hand pulse
+                float wave = sin(aRadius * 2.0 - uTime * 1.8);
+                pos.y += wave * 0.045 * uReveal * abs(aDir);
+
+                float sweepAngle = mod(uTime * 0.45, 6.2831853);
+                float angDiff = abs(atan(sin(rot - sweepAngle), cos(rot - sweepAngle)));
+                float sweepGlow = smoothstep(0.45, 0.0, angDiff);
+
+                float isSpoke = 1.0 - abs(aDir);
+                float fadeEdge = smoothstep(7.4, 2.0, aRadius);
+                float pulse = 0.58 + 0.42 * wave;
+
+                vColor = mix(aColor, vec3(0.98, 0.94, 0.80), sweepGlow * 0.55);
+                vAlpha = uReveal * (fadeEdge * (0.20 + 0.28 * pulse) + isSpoke * 0.26 + sweepGlow * 0.28);
+
+                vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+                gl_PointSize = clamp(aSize * (1.0 + sweepGlow * 0.35) * uPixelRatio * (36.0 / max(-mvPos.z, 1.0)), 1.5, 9.0 * uPixelRatio);
+                gl_Position = projectionMatrix * mvPos;
+              }
+            `,
+            fragmentShader: `
+              varying vec3 vColor;
+              varying float vAlpha;
+              void main() {
+                vec2 uv = gl_PointCoord - 0.5;
+                float d = length(uv);
+                if (d > 0.5) discard;
+                float glow = exp(-d * d * 36.0);
+                gl_FragColor = vec4(vColor, clamp(glow * vAlpha, 0.0, 0.82));
+              }
+            `,
+          });
+
+          this.dialPoints = new THREE.Points(geo, this.dialMaterial);
+          this.scene.add(this.dialPoints);
+        }
+
+        _initArmillaryRings() {
+          // 3 Precessing 3D Celestial Armillary Rings orbiting at tilted angles around mid/upper spire
+          const specs = [
+            {
+              radius: 3.15,
+              tube: 0.022,
+              y: -1.15,
+              tiltX: 0.44,
+              tiltZ: 0.24,
+              spinSpeed: 0.28,
+              precessSpeed: 0.14,
+              color: 0xf6d384,
+              emissive: 0xdba042,
+              beadColor: 0xfff4d6,
+            },
+            {
+              radius: 2.48,
+              tube: 0.019,
+              y: 0.72,
+              tiltX: -0.54,
+              tiltZ: -0.32,
+              spinSpeed: -0.34,
+              precessSpeed: -0.18,
+              color: 0x64e8ff,
+              emissive: 0x2caed8,
+              beadColor: 0xe6fbff,
+            },
+            {
+              radius: 1.76,
+              tube: 0.016,
+              y: 2.52,
+              tiltX: 0.66,
+              tiltZ: -0.40,
+              spinSpeed: 0.42,
+              precessSpeed: 0.22,
+              color: 0xc8adff,
+              emissive: 0x8b67d6,
+              beadColor: 0xf6d384,
+            },
+          ];
+
+          const beadGeo = new THREE.OctahedronGeometry(0.085, 0);
+
+          specs.forEach((sp) => {
+            const pivot = new THREE.Group();
+            pivot.position.set(0, sp.y, 0);
+            pivot.scale.setScalar(0.001);
+
+            const ringHolder = new THREE.Group();
+            ringHolder.rotation.set(sp.tiltX, 0, sp.tiltZ);
+
+            const torusGeo = new THREE.TorusGeometry(sp.radius, sp.tube, 12, 96);
+            const torusMat = new THREE.MeshStandardMaterial({
+              color: sp.color,
+              emissive: sp.emissive,
+              emissiveIntensity: 0.85,
+              metalness: 0.82,
+              roughness: 0.22,
+              transparent: true,
+              opacity: 0.78,
+            });
+            const ringMesh = new THREE.Mesh(torusGeo, torusMat);
+            ringMesh.rotation.x = Math.PI / 2;
+            ringHolder.add(ringMesh);
+
+            // Two delicate orbital star-beads riding opposite sides of each armillary ring
+            const beadMat = new THREE.MeshBasicMaterial({ color: sp.beadColor });
+            const beadA = new THREE.Mesh(beadGeo, beadMat);
+            beadA.position.set(sp.radius, 0, 0);
+            const beadB = new THREE.Mesh(beadGeo, beadMat);
+            beadB.position.set(-sp.radius, 0, 0);
+            ringHolder.add(beadA, beadB);
+
+            pivot.add(ringHolder);
+            this.scene.add(pivot);
+
+            this.armillaryEntries.push({
+              pivot,
+              ringHolder,
+              torusMat,
+              baseTiltX: sp.tiltX,
+              baseTiltZ: sp.tiltZ,
+              spinSpeed: sp.spinSpeed,
+              precessSpeed: sp.precessSpeed,
+            });
+          });
+        }
+
+        _initDawnStar() {
+          // Apex 3D Octagram Dawn Star ("新岁启明星") at the summit
+          this.topStarGroup = new THREE.Group();
+          this.topStarGroup.position.set(0, SPIRE_TOP_Y + 0.42, 0);
+          this.topStarGroup.scale.setScalar(0.001);
+
+          const starMat = new THREE.MeshStandardMaterial({
+            color: 0xfff5db,
+            emissive: 0xf6c968,
+            emissiveIntensity: 1.48,
+            metalness: 0.85,
+            roughness: 0.16,
+          });
+
+          // Sculpted 3D octagram crystal spikes
+          const spikeGeo = new THREE.OctahedronGeometry(0.42, 0);
+          const spikeV = new THREE.Mesh(spikeGeo, starMat);
+          spikeV.scale.set(0.30, 1.78, 0.30);
+
+          const spikeH = new THREE.Mesh(spikeGeo, starMat);
+          spikeH.scale.set(1.56, 0.30, 0.30);
+
+          const spikeD = new THREE.Mesh(spikeGeo, starMat);
+          spikeD.scale.set(0.30, 0.30, 1.56);
+
+          const diag1 = new THREE.Mesh(spikeGeo, starMat);
+          diag1.scale.set(0.22, 1.12, 0.22);
+          diag1.rotation.z = Math.PI / 4;
+
+          const diag2 = new THREE.Mesh(spikeGeo, starMat);
+          diag2.scale.set(0.22, 1.12, 0.22);
+          diag2.rotation.z = -Math.PI / 4;
+
+          this.topStarMeshGroup = new THREE.Group();
+          this.topStarMeshGroup.add(spikeV, spikeH, spikeD, diag1, diag2);
+          this.topStarGroup.add(this.topStarMeshGroup);
+
+          // Twin celestial halo rings (champagne gold + aurora ice-cyan)
+          const outerRingGeo = new THREE.TorusGeometry(0.80, 0.015, 10, 56);
+          const outerRingMat = new THREE.MeshBasicMaterial({
+            color: 0xf6d384,
+            transparent: true,
+            opacity: 0.74,
+          });
+          this.topStarRingA = new THREE.Mesh(outerRingGeo, outerRingMat);
+          this.topStarRingA.rotation.x = Math.PI * 0.36;
+          this.topStarGroup.add(this.topStarRingA);
+
+          const innerRingGeo = new THREE.TorusGeometry(0.62, 0.012, 10, 48);
+          const innerRingMat = new THREE.MeshBasicMaterial({
+            color: 0x64e8ff,
+            transparent: true,
+            opacity: 0.68,
+          });
+          this.topStarRingB = new THREE.Mesh(innerRingGeo, innerRingMat);
+          this.topStarRingB.rotation.set(Math.PI * 0.62, Math.PI * 0.2, 0);
+          this.topStarGroup.add(this.topStarRingB);
+
+          // Radiant 4-point dawn star flare sprite
+          const spriteMat = new THREE.SpriteMaterial({
+            map: this.starFlareTex,
+            color: 0xfff0c4,
+            transparent: true,
+            opacity: 0.90,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          });
+          this.topStarGlow = new THREE.Sprite(spriteMat);
+          this.topStarGlow.scale.set(2.8, 2.8, 1);
+          this.topStarGroup.add(this.topStarGlow);
+
+          // Generous raycast target for clicking Dawn Star -> opens New Year Letter
+          const hitGeo = new THREE.SphereGeometry(0.98, 12, 12);
+          const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+          const hitMesh = new THREE.Mesh(hitGeo, hitMat);
+          hitMesh.userData = { kind: 'topStar' };
+          this.topStarGroup.add(hitMesh);
+          this.interactiveTargets.push(hitMesh);
+
+          this.scene.add(this.topStarGroup);
+        }
+
+        _initAstralBeacons() {
+          const ornaments = this.config.ornaments || [];
+          const crystalGeo = new THREE.OctahedronGeometry(0.21, 0);
+          const ringGeo = new THREE.TorusGeometry(0.35, 0.013, 8, 36);
+          const hitGeo = new THREE.SphereGeometry(0.80, 10, 10);
+          const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+
+          ornaments.forEach((item, index) => {
+            const hNorm = typeof item.heightRatio === 'number' ? item.heightRatio : 0.2 + index * 0.15;
+            const angleRad =
+              ((typeof item.angleDeg === 'number' ? item.angleDeg : index * 72) * Math.PI) / 180;
+            const r = spireEnvelopeRadius(hNorm) * 1.18 + 0.42;
+            const y = SPIRE_BOTTOM_Y + hNorm * SPIRE_HEIGHT;
+
+            const group = new THREE.Group();
+            group.position.set(Math.cos(angleRad) * r, y, Math.sin(angleRad) * r);
+            group.scale.setScalar(0.001);
+
+            const crystalMat = new THREE.MeshStandardMaterial({
+              color: 0xfff3d4,
+              emissive: 0xf0be59,
+              emissiveIntensity: 1.32,
+              metalness: 0.80,
+              roughness: 0.18,
+            });
+            const crystal = new THREE.Mesh(crystalGeo, crystalMat);
+            crystal.scale.set(0.86, 1.32, 0.86);
+            group.add(crystal);
+
+            const ringMat = new THREE.MeshBasicMaterial({
+              color: 0xf6d384,
+              transparent: true,
+              opacity: 0.80,
+            });
+            const ring = new THREE.Mesh(ringGeo, ringMat);
+            ring.rotation.x = Math.PI * 0.42;
+            group.add(ring);
+
+            const haloMat = new THREE.SpriteMaterial({
+              map: this.glowTexGold,
+              color: 0xffe4a8,
+              transparent: true,
+              opacity: 0.82,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false,
+            });
+            const halo = new THREE.Sprite(haloMat);
+            halo.scale.set(1.24, 1.24, 1);
+            group.add(halo);
+
+            const hitMesh = new THREE.Mesh(hitGeo, hitMat);
+            hitMesh.userData = { kind: 'ornament', index };
+            group.add(hitMesh);
+            this.interactiveTargets.push(hitMesh);
+
+            this.scene.add(group);
+            this.ornamentEntries.push({
+              index,
+              item,
+              angleRad,
+              heightNorm: hNorm,
+              basePos: group.position.clone(),
+              group,
+              crystal,
+              crystalMat,
+              ring,
+              ringMat,
+              halo,
+              haloMat,
+              lit: false,
+              pulseBoost: 0,
+            });
+          });
+        }
+
+        _initChampagneMotes() {
+          // Ascending Champagne-Bubble Light Motes (~1,300 desktop / ~750 mobile drifting gently UPWARD)
+          const count = this.isMobile ? 750 : 1320;
+          const positions = new Float32Array(count * 3);
+          const colors = new Float32Array(count * 3);
+          const speeds = new Float32Array(count);
+          const sizes = new Float32Array(count);
+          const phases = new Float32Array(count);
+
+          const palette = [
+            new THREE.Color(0xf6d384), // Champagne Gold
+            new THREE.Color(0xeef4ff), // Starlight Platinum
+            new THREE.Color(0x64e8ff), // Aurora Ice-Cyan
+            new THREE.Color(0xb993ff), // Twilight Violet
+          ];
+
+          for (let i = 0; i < count; i++) {
+            positions[i * 3] = (Math.random() - 0.5) * 30;
+            positions[i * 3 + 1] = Math.random() * 24 - 8;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 30;
+            speeds[i] = 0.42 + Math.random() * 0.78;
+            sizes[i] = 0.85 + Math.random() * 1.45;
+            phases[i] = Math.random() * Math.PI * 2;
+
+            const roll = Math.random();
+            const col = roll < 0.48 ? palette[0] : roll < 0.74 ? palette[1] : roll < 0.90 ? palette[2] : palette[3];
+            colors[i * 3] = col.r;
+            colors[i * 3 + 1] = col.g;
+            colors[i * 3 + 2] = col.b;
+          }
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          geo.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
+          geo.setAttribute('aSpeed', new THREE.BufferAttribute(speeds, 1));
+          geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+          geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+
+          this.motesMaterial = new THREE.ShaderMaterial({
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            uniforms: {
+              uTime: { value: 0 },
+              uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+            },
+            vertexShader: `
+              attribute vec3 aColor;
+              attribute float aSpeed;
+              attribute float aSize;
+              attribute float aPhase;
+              uniform float uTime;
+              uniform float uPixelRatio;
+              varying vec3 vColor;
+              varying float vAlpha;
+              void main() {
+                vec3 pos = position;
+                // Rise gently upward like champagne light motes at midnight
+                float rise = mod(pos.y + uTime * aSpeed + 8.0, 24.0) - 8.0;
+                pos.y = rise;
+                pos.x += sin(uTime * 0.55 + aPhase) * 0.68;
+                pos.z += cos(uTime * 0.48 + aPhase * 1.25) * 0.58;
+
+                float topFade = smoothstep(16.0, 10.5, pos.y);
+                float botFade = smoothstep(-8.0, -4.5, pos.y);
+                float shimmer = 0.65 + 0.35 * sin(uTime * 2.2 + aPhase);
+                vColor = aColor;
+                vAlpha = topFade * botFade * shimmer * 0.36;
+
+                vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+                gl_PointSize = clamp(aSize * uPixelRatio * (34.0 / max(-mvPos.z, 1.0)), 1.5, 8.0 * uPixelRatio);
+                gl_Position = projectionMatrix * mvPos;
+              }
+            `,
+            fragmentShader: `
+              varying vec3 vColor;
+              varying float vAlpha;
+              void main() {
+                vec2 uv = gl_PointCoord - 0.5;
+                float d = length(uv);
+                if (d > 0.5) discard;
+                // Luminous champagne bubble core + delicate rim highlight
+                float core = exp(-d * d * 34.0);
+                float rim = exp(-pow((d - 0.28) * 10.0, 2.0)) * 0.22;
+                gl_FragColor = vec4(vColor, clamp((core + rim) * vAlpha, 0.0, 0.72));
+              }
+            `,
+          });
+
+          this.motesPoints = new THREE.Points(geo, this.motesMaterial);
+          this.scene.add(this.motesPoints);
+        }
+
+        _initPointerCone() {
+          const coneGeo = new THREE.ConeGeometry(BASE_RADIUS * 1.12, SPIRE_HEIGHT + 0.8, 20, 1, true);
+          const coneMat = new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide });
+          this.pointerCone = new THREE.Mesh(coneGeo, coneMat);
+          this.pointerCone.position.set(0, SPIRE_BOTTOM_Y + SPIRE_HEIGHT * 0.5, 0);
+          this.scene.add(this.pointerCone);
+        }
+
+        _initControlsAndEvents() {
+          this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
+          this.controls.enableDamping = true;
+          this.controls.dampingFactor = 0.055;
+          this.controls.enablePan = false;
+          this.controls.minDistance = 9.0;
+          this.controls.maxDistance = 30.0;
+          this.controls.minPolarAngle = 0.42;
+          this.controls.maxPolarAngle = Math.PI * 0.56;
+          this.controls.target.set(0, 0.35, 0);
+          this.controls.autoRotate = true;
+          this.controls.autoRotateSpeed = 0.48;
+          this.controls.enabled = false;
+
+          this.controls.addEventListener('start', () => {
+            this.cameraFocus = null;
+          });
+
+          const dom = this.renderer.domElement;
+          let downX = 0;
+          let downY = 0;
+          let downTime = 0;
+          let lastTapTime = 0;
+          let lastTapX = 0;
+          let lastTapY = 0;
+
+          const updateNdc = (clientX, clientY) => {
+            const rect = dom.getBoundingClientRect();
+            this.pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+            this.pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+          };
+
+          dom.addEventListener('pointermove', (e) => {
+            if (this.phase !== 'ready' || this.modalPaused) {
+              this.pointerStrengthTarget = 0;
+              return;
+            }
+            updateNdc(e.clientX, e.clientY);
+            this.raycaster.setFromCamera(this.pointerNdc, this.camera);
+
+            const hits = this.raycaster.intersectObjects(this.interactiveTargets, false);
+            this.hoveredOrnamentIndex = -1;
+            this.hoveredTopStar = false;
+            if (hits.length > 0) {
+              const ud = hits[0].object.userData;
+              if (ud.kind === 'ornament') this.hoveredOrnamentIndex = ud.index;
+              else if (ud.kind === 'topStar') this.hoveredTopStar = true;
+              dom.style.cursor = 'pointer';
+            } else {
+              dom.style.cursor = 'grab';
+            }
+
+            const coneHits = this.raycaster.intersectObject(this.pointerCone, false);
+            if (coneHits.length > 0) {
+              this.pointerWorldTarget.copy(coneHits[0].point);
+              this.pointerStrengthTarget = 1.0;
+            } else {
+              this.pointerStrengthTarget = 0.0;
+            }
+          });
+
+          dom.addEventListener('pointerleave', () => {
+            this.pointerStrengthTarget = 0;
+            this.hoveredOrnamentIndex = -1;
+            this.hoveredTopStar = false;
+          });
+
+          dom.addEventListener('pointerdown', (e) => {
+            downX = e.clientX;
+            downY = e.clientY;
+            downTime = performance.now();
+            if (this.phase === 'ready' && !this.modalPaused) {
+              dom.style.cursor = 'grabbing';
+            }
+          });
+
+          dom.addEventListener('pointerup', (e) => {
+            if (this.phase !== 'ready' || this.modalPaused) return;
+            dom.style.cursor = 'grab';
+
+            const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
+            const elapsedMs = performance.now() - downTime;
+            if (dist > 7 || elapsedMs > 450) return;
+
+            updateNdc(e.clientX, e.clientY);
+            this.raycaster.setFromCamera(this.pointerNdc, this.camera);
+            const hits = this.raycaster.intersectObjects(this.interactiveTargets, false);
+
+            if (hits.length > 0) {
+              const ud = hits[0].object.userData;
+              if (ud.kind === 'ornament' && this.callbacks.onOrnamentClick) {
+                this.callbacks.onOrnamentClick(ud.index);
+                return;
+              }
+              if (ud.kind === 'topStar' && this.callbacks.onTopStarClick) {
+                this.callbacks.onTopStarClick();
+                return;
+              }
+            }
+
+            // Double-click / double-tap empty sky -> launch golden & aurora-cyan chrysanthemum firework
+            const now = performance.now();
+            if (now - lastTapTime < 340 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 36) {
+              this.launchFireworkFromScreen(e.clientX, e.clientY);
+              lastTapTime = 0;
+            } else {
+              lastTapTime = now;
+              lastTapX = e.clientX;
+              lastTapY = e.clientY;
+            }
+          });
+
+          this._onResize = () => {
+            const w = this.container.clientWidth || window.innerWidth;
+            const h = this.container.clientHeight || window.innerHeight;
+            this.camera.aspect = w / h;
+            this.camera.updateProjectionMatrix();
+            this.renderer.setSize(w, h);
+            const pr = Math.min(window.devicePixelRatio || 1, 2);
+            this.renderer.setPixelRatio(pr);
+            if (this.useComposer) {
+              this.composer.setSize(w, h);
+              if (this.bloomPass) this.bloomPass.resolution.set(w, h);
+            }
+            this.spireMaterial.uniforms.uPixelRatio.value = pr;
+            this.dialMaterial.uniforms.uPixelRatio.value = pr;
+            this.motesMaterial.uniforms.uPixelRatio.value = pr;
+            this.starfieldMat.uniforms.uPixelRatio.value = pr;
+            this.updateCameraFraming(false);
+          };
+          window.addEventListener('resize', this._onResize);
+        }
+
+        updateCameraFraming(immediate) {
+          const w = this.container.clientWidth || window.innerWidth;
+          const h = this.container.clientHeight || window.innerHeight;
+          const aspect = w / Math.max(h, 1);
+
+          let targetDist = 17.6;
+          if (aspect < 0.72) {
+            targetDist = 24.0;
+          } else if (aspect < 1.0) {
+            targetDist = 21.2;
+          } else if (aspect > 1.75) {
+            targetDist = 16.8;
+          }
+
+          if (immediate) {
+            const dir = this.camera.position.clone().sub(this.controls.target).normalize();
+            if (dir.lengthSq() < 0.001) dir.set(0, 0.1, 1).normalize();
+            this.camera.position.copy(this.controls.target).addScaledVector(dir, targetDist);
+          }
+        }
+
+        startConvergence() {
+          if (this.phase !== 'intro') return;
+          this.phase = 'converging';
+          this.assembleStartTime = this.elapsed;
+          this.controls.enabled = true;
+        }
+
+        setModalPaused(paused) {
+          this.modalPaused = Boolean(paused);
+          if (this.controls) {
+            this.controls.autoRotateSpeed = paused ? 0.16 : 0.48;
+          }
+        }
+
+        markOrnamentLit(index) {
+          const entry = this.ornamentEntries[index];
+          if (!entry) return;
+          const wasLit = entry.lit;
+          entry.lit = true;
+          entry.pulseBoost = 1.0;
+
+          // Transform beacon into radiant aurora ice-cyan & platinum starlight
+          entry.crystalMat.color.setHex(0xeefbff);
+          entry.crystalMat.emissive.setHex(0x64e8ff);
+          entry.crystalMat.emissiveIntensity = 1.60;
+          entry.ringMat.color.setHex(0x9cf3ff);
+          entry.haloMat.map = this.glowTexCyan;
+          entry.haloMat.color.setHex(0xc8f7ff);
+          entry.haloMat.needsUpdate = true;
+
+          // Starburst + spiraling comet rising into the Dawn Star
+          this._spawnBurst(entry.basePos, wasLit ? 45 : 95, 0xf6d384, 0x64e8ff);
+          this._spawnCometToTopStar(entry.basePos);
+        }
+
+        triggerAllLitClimax() {
+          this.climaxActive = true;
+          this.climaxWave = 0.0;
+          this.topStarLight.intensity = 4.0;
+
+          // 4-firework New Year finale staggered cleanly across the midnight sky
+          const spots = [
+            new THREE.Vector3(-4.8, 5.2, -3.4),
+            new THREE.Vector3(4.9, 5.8, -2.9),
+            new THREE.Vector3(-1.4, 7.5, -4.4),
+            new THREE.Vector3(2.2, 6.9, -3.8),
+          ];
+          spots.forEach((pt, idx) => {
+            window.setTimeout(() => {
+              this._spawnFireworkAt(pt);
+              if (this.callbacks.onFireworkExplode) this.callbacks.onFireworkExplode();
+            }, idx * 380);
+          });
+        }
+
+        focusOrnament(index) {
+          const entry = this.ornamentEntries[index];
+          if (!entry) return;
+          entry.pulseBoost = 1.35;
+
+          const offset = this.camera.position.clone().sub(this.controls.target);
+          const spherical = new THREE.Spherical().setFromVector3(offset);
+          const targetTheta = Math.atan2(entry.basePos.x, entry.basePos.z);
+
+          let delta = targetTheta - spherical.theta;
+          while (delta > Math.PI) delta -= Math.PI * 2;
+          while (delta < -Math.PI) delta += Math.PI * 2;
+
+          const targetPhi = THREE.MathUtils.clamp(1.48 - (entry.heightNorm - 0.5) * 0.25, 0.95, 1.62);
+
+          this.cameraFocus = {
+            startTime: this.elapsed,
+            duration: 0.92,
+            startTheta: spherical.theta,
+            endTheta: spherical.theta + delta,
+            startPhi: spherical.phi,
+            endPhi: targetPhi,
+            radius: spherical.radius,
+          };
+        }
+
+        launchFireworkFromScreen(clientX, clientY) {
+          const dom = this.renderer.domElement;
+          const rect = dom.getBoundingClientRect();
+          const ndc = new THREE.Vector2(
+            ((clientX - rect.left) / rect.width) * 2 - 1,
+            -((clientY - rect.top) / rect.height) * 2 + 1
+          );
+          this.raycaster.setFromCamera(ndc, this.camera);
+          const target = new THREE.Vector3();
+          this.raycaster.ray.at(19.0, target);
+          target.y = THREE.MathUtils.clamp(target.y, 1.2, 8.8);
+          this._spawnFireworkAt(target);
+          if (this.callbacks.onFireworkExplode) this.callbacks.onFireworkExplode();
+        }
+
+        launchRandomFirework() {
+          const side = Math.random() < 0.5 ? -1 : 1;
+          const x = side * (3.2 + Math.random() * 4.5);
+          const y = 3.6 + Math.random() * 4.2;
+          const z = -2.0 - Math.random() * 4.5;
+          this._spawnFireworkAt(new THREE.Vector3(x, y, z));
+          if (this.callbacks.onFireworkExplode) this.callbacks.onFireworkExplode();
+        }
+
+        _spawnBurst(origin, count, colorHexA, colorHexB) {
+          const positions = new Float32Array(count * 3);
+          const velocities = new Float32Array(count * 3);
+          const colors = new Float32Array(count * 3);
+          const cA = new THREE.Color(colorHexA);
+          const cB = new THREE.Color(colorHexB);
+          const tmp = new THREE.Color();
+
+          for (let i = 0; i < count; i++) {
+            positions[i * 3] = origin.x;
+            positions[i * 3 + 1] = origin.y;
+            positions[i * 3 + 2] = origin.z;
+
+            const u = Math.random();
+            const v = Math.random();
+            const theta = u * 2 * Math.PI;
+            const phi = Math.acos(2 * v - 1);
+            const speed = 1.4 + Math.random() * 3.1;
+
+            velocities[i * 3] = Math.sin(phi) * Math.cos(theta) * speed;
+            velocities[i * 3 + 1] = Math.cos(phi) * speed + 0.65;
+            velocities[i * 3 + 2] = Math.sin(phi) * Math.sin(theta) * speed;
+
+            tmp.lerpColors(cA, cB, Math.random());
+            colors[i * 3] = tmp.r;
+            colors[i * 3 + 1] = tmp.g;
+            colors[i * 3 + 2] = tmp.b;
+          }
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+          const mat = new THREE.PointsMaterial({
+            size: 0.24,
+            map: this.glowTexGold,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.94,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          });
+
+          const points = new THREE.Points(geo, mat);
+          this.scene.add(points);
+          this.bursts.push({
+            points,
+            geo,
+            mat,
+            velocities,
+            age: 0,
+            maxAge: 1.55,
+          });
+        }
+
+        _spawnCometToTopStar(startPos) {
+          const targetPos = this.topStarGroup.position.clone();
+          const spriteMat = new THREE.SpriteMaterial({
+            map: this.starFlareTex,
+            color: 0xd8f8ff,
+            transparent: true,
+            opacity: 0.95,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          });
+          const sprite = new THREE.Sprite(spriteMat);
+          sprite.position.copy(startPos);
+          sprite.scale.set(0.85, 0.85, 1);
+          this.scene.add(sprite);
+
+          this.cometTrails.push({
+            sprite,
+            spriteMat,
+            startPos: startPos.clone(),
+            targetPos,
+            age: 0,
+            duration: 1.1,
+          });
+        }
+
+        _spawnFireworkAt(targetPos) {
+          // Golden & Aurora-Cyan Chrysanthemum Firework (crisp outer sphere + inner pistil core)
+          const outerCount = 132;
+          const innerCount = 44;
+          const count = outerCount + innerCount;
+          const positions = new Float32Array(count * 3);
+          const velocities = new Float32Array(count * 3);
+          const colors = new Float32Array(count * 3);
+
+          const outerPalette = [
+            new THREE.Color(0xf6d384), // Champagne Gold
+            new THREE.Color(0x64e8ff), // Aurora Ice-Cyan
+            new THREE.Color(0xeef4ff), // Starlight Platinum
+            new THREE.Color(0xb993ff), // Twilight Violet
+          ];
+          const innerGold = new THREE.Color(0xffefbe);
+          const innerCyan = new THREE.Color(0x7af0ff);
+
+          for (let i = 0; i < count; i++) {
+            positions[i * 3] = targetPos.x;
+            positions[i * 3 + 1] = targetPos.y;
+            positions[i * 3 + 2] = targetPos.z;
+
+            const isOuter = i < outerCount;
+            // Fibonacci-ish jittered sphere distribution for clean chrysanthemum petals
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            const speed = isOuter ? 4.1 + Math.random() * 1.45 : 1.7 + Math.random() * 1.15;
+
+            velocities[i * 3] = Math.sin(phi) * Math.cos(theta) * speed;
+            velocities[i * 3 + 1] = Math.cos(phi) * speed;
+            velocities[i * 3 + 2] = Math.sin(phi) * Math.sin(theta) * speed;
+
+            const col = isOuter
+              ? outerPalette[i % outerPalette.length]
+              : i % 2 === 0
+              ? innerGold
+              : innerCyan;
+            colors[i * 3] = col.r;
+            colors[i * 3 + 1] = col.g;
+            colors[i * 3 + 2] = col.b;
+          }
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+          const mat = new THREE.PointsMaterial({
+            size: 0.29,
+            map: this.glowTexGold,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.98,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          });
+
+          const points = new THREE.Points(geo, mat);
+          this.scene.add(points);
+          this.fireworks.push({
+            points,
+            geo,
+            mat,
+            velocities,
+            age: 0,
+            maxAge: 2.15,
+          });
+        }
+
+        _updateParticlesAndEffects(dt) {
+          // Update bursts
+          for (let i = this.bursts.length - 1; i >= 0; i--) {
+            const b = this.bursts[i];
+            b.age += dt;
+            const t = b.age / b.maxAge;
+            if (t >= 1) {
+              this.scene.remove(b.points);
+              b.geo.dispose();
+              b.mat.dispose();
+              this.bursts.splice(i, 1);
+              continue;
+            }
+            const posArr = b.geo.attributes.position.array;
+            const vel = b.velocities;
+            const drag = Math.pow(0.96, dt * 60);
+            for (let j = 0; j < posArr.length; j += 3) {
+              vel[j] *= drag;
+              vel[j + 1] = vel[j + 1] * drag - 1.8 * dt;
+              vel[j + 2] *= drag;
+              posArr[j] += vel[j] * dt;
+              posArr[j + 1] += vel[j + 1] * dt;
+              posArr[j + 2] += vel[j + 2] * dt;
+            }
+            b.geo.attributes.position.needsUpdate = true;
+            b.mat.opacity = Math.pow(1 - t, 1.5);
+          }
+
+          // Update comets flying from lit beacons to Apex Dawn Star
+          for (let i = this.cometTrails.length - 1; i >= 0; i--) {
+            const c = this.cometTrails[i];
+            c.age += dt;
+            const t = Math.min(1, c.age / c.duration);
+            const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+            const p = new THREE.Vector3().lerpVectors(c.startPos, c.targetPos, ease);
+            const swirlR = Math.sin(ease * Math.PI) * 1.15;
+            const ang = ease * Math.PI * 2.5;
+            p.x += Math.cos(ang) * swirlR;
+            p.z += Math.sin(ang) * swirlR;
+            c.sprite.position.copy(p);
+            c.spriteMat.opacity = Math.sin(ease * Math.PI) * 0.95 + 0.1;
+
+            if (t >= 1) {
+              this._spawnBurst(c.targetPos, 42, 0xf6d384, 0x64e8ff);
+              this.scene.remove(c.sprite);
+              c.spriteMat.dispose();
+              this.cometTrails.splice(i, 1);
+            }
+          }
+
+          // Update chrysanthemum fireworks
+          for (let i = this.fireworks.length - 1; i >= 0; i--) {
+            const fw = this.fireworks[i];
+            fw.age += dt;
+            const t = fw.age / fw.maxAge;
+            if (t >= 1) {
+              this.scene.remove(fw.points);
+              fw.geo.dispose();
+              fw.mat.dispose();
+              this.fireworks.splice(i, 1);
+              continue;
+            }
+            const posArr = fw.geo.attributes.position.array;
+            const vel = fw.velocities;
+            const drag = Math.pow(0.968, dt * 60);
+            for (let j = 0; j < posArr.length; j += 3) {
+              vel[j] *= drag;
+              vel[j + 1] = vel[j + 1] * drag - 2.15 * dt;
+              vel[j + 2] *= drag;
+              posArr[j] += vel[j] * dt;
+              posArr[j + 1] += vel[j + 1] * dt;
+              posArr[j + 2] += vel[j + 2] * dt;
+            }
+            fw.geo.attributes.position.needsUpdate = true;
+            fw.mat.opacity = Math.pow(1 - t, 1.45) * (0.86 + 0.14 * Math.sin(this.elapsed * 24));
+          }
+        }
+
+        _updateScreenMarkers() {
+          if (!this.callbacks.onMarkersUpdate) return;
+          if (this.phase !== 'ready') {
+            this.callbacks.onMarkersUpdate([]);
+            return;
+          }
+
+          const w = this.container.clientWidth || window.innerWidth;
+          const h = this.container.clientHeight || window.innerHeight;
+          const camDirXZ = new THREE.Vector2(this.camera.position.x, this.camera.position.z).normalize();
+
+          const results = this.ornamentEntries.map((entry) => {
+            const worldPos = entry.group.position.clone();
+            const proj = worldPos.clone().project(this.camera);
+            const inFront = proj.z < 1.0 && proj.z > -1.0;
+
+            const ornDirXZ = new THREE.Vector2(worldPos.x, worldPos.z).normalize();
+            const facingDot = camDirXZ.dot(ornDirXZ);
+
+            return {
+              index: entry.index,
+              x: (proj.x * 0.5 + 0.5) * w,
+              y: (-proj.y * 0.5 + 0.5) * h,
+              visible: inFront && facingDot > -0.22,
+              backSide: facingDot <= 0.08,
+              lit: entry.lit,
+              hovered: this.hoveredOrnamentIndex === entry.index,
+            };
+          });
+
+          this.callbacks.onMarkersUpdate(results);
+        }
+
+        _animate() {
+          this.rafId = requestAnimationFrame(this._animate);
+          const dt = Math.min(this.clock.getDelta(), 0.05);
+          this.elapsed += dt;
+
+          // Update shader clocks
+          this.spireMaterial.uniforms.uTime.value = this.elapsed;
+          this.dialMaterial.uniforms.uTime.value = this.elapsed;
+          this.motesMaterial.uniforms.uTime.value = this.elapsed;
+          this.starfieldMat.uniforms.uTime.value = this.elapsed;
+
+          // Smooth pointer ripple uniforms
+          this.pointerWorldCurrent.lerp(this.pointerWorldTarget, Math.min(1, dt * 10));
+          this.pointerStrengthCurrent +=
+            (this.pointerStrengthTarget - this.pointerStrengthCurrent) * Math.min(1, dt * 7);
+          this.spireMaterial.uniforms.uPointerWorld.value.copy(this.pointerWorldCurrent);
+          this.spireMaterial.uniforms.uPointerActive.value = this.pointerStrengthCurrent;
+
+          // Convergence progression (~3.6s)
+          if (this.phase === 'converging') {
+            const raw = Math.min(1, (this.elapsed - this.assembleStartTime) / this.assembleDuration);
+            this.assembleProgress = raw;
+            this.spireMaterial.uniforms.uAssemble.value = raw;
+            this.dialMaterial.uniforms.uReveal.value = THREE.MathUtils.smoothstep(raw, 0.22, 0.90);
+            this.coreLight.intensity = THREE.MathUtils.smoothstep(raw, 0.35, 1.0) * 1.95;
+
+            // Smooth reveal of 3 precessing armillary rings
+            const armReveal = THREE.MathUtils.smoothstep(raw, 0.42, 0.94);
+            const easedArm = 1 - Math.pow(1 - armReveal, 3);
+            this.armillaryEntries.forEach((a) => {
+              a.pivot.scale.setScalar(Math.max(0.001, easedArm));
+            });
+
+            // Apex Dawn Star reveal
+            const starReveal = THREE.MathUtils.smoothstep(raw, 0.72, 1.0);
+            const easedStar = 1 - Math.pow(1 - starReveal, 3);
+            this.topStarGroup.scale.setScalar(Math.max(0.001, easedStar));
+            this.topStarLight.intensity = easedStar * 2.35;
+
+            // 5 Astral Beacons reveal
+            const ornReveal = THREE.MathUtils.smoothstep(raw, 0.62, 0.98);
+            this.ornamentEntries.forEach((entry) => {
+              entry.group.scale.setScalar(Math.max(0.001, ornReveal));
+            });
+
+            if (raw >= 1 && !this.assembleDoneNotified) {
+              this.assembleDoneNotified = true;
+              this.phase = 'ready';
+              this._spawnBurst(this.topStarGroup.position, 88, 0xf6d384, 0x64e8ff);
+              if (this.callbacks.onConvergeComplete) {
+                this.callbacks.onConvergeComplete();
+              }
+            }
+          }
+
+          // Aurora shockwave sweeping up the spire at 5/5
+          if (this.climaxActive) {
+            this.climaxWave += dt * 0.48;
+            this.spireMaterial.uniforms.uClimaxWave.value = this.climaxWave;
+            if (this.climaxWave > 1.35) {
+              this.climaxActive = false;
+              this.climaxWave = -0.3;
+              this.spireMaterial.uniforms.uClimaxWave.value = -0.3;
+            }
+          }
+
+          // Animate 3 Precessing Celestial Armillary Rings
+          this.armillaryEntries.forEach((a, idx) => {
+            if (a.pivot.scale.x <= 0.05) return;
+            a.pivot.rotation.y = this.elapsed * a.precessSpeed;
+            a.ringHolder.rotation.y = this.elapsed * a.spinSpeed;
+            a.ringHolder.rotation.x = a.baseTiltX + Math.sin(this.elapsed * 0.45 + idx * 1.6) * 0.12;
+            a.ringHolder.rotation.z = a.baseTiltZ + Math.cos(this.elapsed * 0.38 + idx * 1.1) * 0.09;
+          });
+
+          // Animate Apex Dawn Star
+          if (this.topStarGroup.scale.x > 0.05) {
+            this.topStarMeshGroup.rotation.y = this.elapsed * 0.62;
+            this.topStarRingA.rotation.z = -this.elapsed * 0.44;
+            this.topStarRingB.rotation.y = this.elapsed * 0.56;
+            const pulse = 1.0 + 0.1 * Math.sin(this.elapsed * 2.6) + (this.hoveredTopStar ? 0.22 : 0);
+            this.topStarGlow.scale.set(2.85 * pulse, 2.85 * pulse, 1);
+          }
+
+          // Animate 5 Astral Beacons
+          this.ornamentEntries.forEach((entry) => {
+            if (entry.group.scale.x <= 0.05) return;
+            const floatY = Math.sin(this.elapsed * 1.8 + entry.index * 1.3) * 0.08;
+            entry.group.position.y = entry.basePos.y + floatY;
+            entry.crystal.rotation.y = this.elapsed * 1.1 + entry.index;
+            entry.ring.rotation.z = this.elapsed * 0.95 * (entry.index % 2 === 0 ? 1 : -1);
+
+            entry.pulseBoost = Math.max(0, entry.pulseBoost - dt * 1.35);
+            const isHov = this.hoveredOrnamentIndex === entry.index;
+            const breath = 1.0 + 0.14 * Math.sin(this.elapsed * 2.8 + entry.index);
+            const scale = 1.26 * breath + (isHov ? 0.44 : 0) + entry.pulseBoost * 0.8;
+            entry.halo.scale.set(scale, scale, 1);
+          });
+
+          // Smooth camera focus tween or orbit controls
+          if (this.cameraFocus) {
+            const cf = this.cameraFocus;
+            const t = Math.min(1, (this.elapsed - cf.startTime) / cf.duration);
+            const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            const theta = THREE.MathUtils.lerp(cf.startTheta, cf.endTheta, ease);
+            const phi = THREE.MathUtils.lerp(cf.startPhi, cf.endPhi, ease);
+            const sph = new THREE.Spherical(cf.radius, phi, theta);
+            const pos = new THREE.Vector3().setFromSpherical(sph).add(this.controls.target);
+            this.camera.position.copy(pos);
+            this.camera.lookAt(this.controls.target);
+            if (t >= 1) {
+              this.cameraFocus = null;
+            }
+          } else if (this.phase !== 'intro') {
+            this.controls.update();
+          } else {
+            const introAngle = this.elapsed * 0.07;
+            const dist = this.camera.position.distanceTo(this.controls.target);
+            this.camera.position.set(
+              Math.sin(introAngle) * dist,
+              1.75 + Math.sin(this.elapsed * 0.25) * 0.4,
+              Math.cos(introAngle) * dist
+            );
+            this.camera.lookAt(this.controls.target);
+          }
+
+          this._updateParticlesAndEffects(dt);
+          this._updateScreenMarkers();
+
+          if (this.useComposer) {
+            this.composer.render();
+          } else {
+            this.renderer.render(this.scene, this.camera);
+          }
+        }
+      }
+
+      window.AstralSpireScene = AstralSpireScene;
+    })();
+  </script>
+
+  <!-- =========================================================================
+       🧭 UI State Controller: Connects CARD_CONFIG, CardAudio & AstralSpireScene
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      function formatTemplate(str, vars) {
+        if (!str) return '';
+        return String(str).replace(/\{(\w+)\}/g, (_, key) =>
+          Object.prototype.hasOwnProperty.call(vars, key) ? vars[key] : ''
+        );
+      }
+
+      function initApp() {
+        const config = window.CARD_CONFIG;
+        if (!config || !window.THREE || !window.AstralSpireScene || !window.CardAudio) {
+          return;
+        }
+
+        const ornaments = Array.isArray(config.ornaments) ? config.ornaments : [];
+        const totalOrnaments = ornaments.length;
+        const litSet = new Set();
+        let allLitCelebrated = false;
+        let activeOrnamentIndex = -1;
+
+        const isCoarsePointer =
+          window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
+        // DOM Elements
+        const elWebgl = document.getElementById('webgl-container');
+        const elMarkersLayer = document.getElementById('ornament-markers-layer');
+        const elIntroOverlay = document.getElementById('intro-overlay');
+        const elHudLayer = document.getElementById('hud-layer');
+
+        const elBtnIgnite = document.getElementById('btn-ignite');
+        const elBtnFirework = document.getElementById('btn-firework');
+        const elBtnMusic = document.getElementById('btn-music');
+        const elBtnMusicLabel = document.getElementById('btn-music-label');
+        const elBtnProgress = document.getElementById('btn-progress');
+        const elProgressDots = document.getElementById('progress-dots');
+        const elProgressCount = document.getElementById('progress-count');
+        const elBtnOpenLetter = document.getElementById('btn-open-letter');
+        const elLetterPsBadge = document.getElementById('letter-ps-badge');
+
+        const elAllLitToast = document.getElementById('all-lit-toast');
+        const elBtnToastOpen = document.getElementById('btn-toast-open');
+        const elBtnToastClose = document.getElementById('btn-toast-close');
+
+        const elOrnamentModal = document.getElementById('ornament-modal');
+        const elOrnamentTag = document.getElementById('ornament-tag');
+        const elOrnamentStep = document.getElementById('ornament-progress-tag');
+        const elOrnamentImageWrap = document.getElementById('ornament-image-wrap');
+        const elOrnamentImage = document.getElementById('ornament-image');
+        const elOrnamentTitle = document.getElementById('ornament-title');
+        const elOrnamentContent = document.getElementById('ornament-content');
+        const elBtnOrnamentNext = document.getElementById('btn-ornament-next');
+
+        const elLetterModal = document.getElementById('letter-modal');
+        const elLetterSalutation = document.getElementById('letter-salutation');
+        const elLetterParagraphs = document.getElementById('letter-paragraphs');
+        const elLetterPsBox = document.getElementById('letter-ps-box');
+        const elLetterPsLocked = document.getElementById('letter-ps-locked');
+        const elLetterPsLockedText = document.getElementById('letter-ps-locked-text');
+        const elBtnPsFind = document.getElementById('btn-ps-find');
+        const elLetterPsUnlocked = document.getElementById('letter-ps-unlocked');
+        const elLetterPsLabel = document.getElementById('letter-ps-label');
+        const elLetterPsContent = document.getElementById('letter-ps-content');
+        const elLetterClosing = document.getElementById('letter-closing');
+        const elLetterSender = document.getElementById('letter-sender');
+        const elLetterDate = document.getElementById('letter-date');
+
+        const baseVars = {
+          recipient: config.recipientName || '挚友',
+          sender: config.senderName || '你的朋友',
+          total: totalOrnaments,
+        };
+
+        // Populate static copy from CARD_CONFIG
+        document.title = formatTemplate(config.pageTitle, baseVars);
+        document.getElementById('intro-badge').textContent = config.intro.badge;
+        document.getElementById('intro-greeting').textContent = formatTemplate(config.intro.greeting, baseVars);
+        document.getElementById('intro-subtitle').textContent = formatTemplate(config.intro.subtitle, baseVars);
+        document.getElementById('btn-ignite-text').textContent = config.intro.buttonText;
+        document.getElementById('intro-hint').textContent = config.intro.hintText;
+
+        document.getElementById('hud-top-tag').textContent = formatTemplate(config.hud.topTag, baseVars);
+        document.getElementById('progress-label').textContent = config.hud.progressLabel;
+        document.getElementById('btn-letter-text').textContent = config.hud.letterButtonText;
+
+        const elHudHint = document.getElementById('hud-hint');
+        function updateHintText() {
+          const mobileView = isCoarsePointer || window.innerWidth < 768;
+          elHudHint.textContent = mobileView ? config.hud.hintMobile : config.hud.hintDesktop;
+        }
+        updateHintText();
+        window.addEventListener('resize', updateHintText);
+
+        document.getElementById('toast-title').textContent = config.allLitBanner.title;
+        document.getElementById('toast-subtitle').textContent = config.allLitBanner.subtitle;
+        elBtnToastOpen.textContent = config.allLitBanner.buttonText;
+
+        // Populate Main Letter Modal
+        elLetterSalutation.textContent = formatTemplate(config.letter.salutation, baseVars);
+        elLetterParagraphs.innerHTML = '';
+        (config.letter.paragraphs || []).forEach((para) => {
+          const p = document.createElement('p');
+          p.textContent = formatTemplate(para, baseVars);
+          elLetterParagraphs.appendChild(p);
+        });
+        elBtnPsFind.textContent = config.letter.psFindButtonText;
+        elLetterPsLabel.textContent = config.letter.psUnlockedLabel;
+        elLetterPsContent.textContent = formatTemplate(config.letter.psUnlockedContent, baseVars);
+        elLetterClosing.textContent = config.letter.closing;
+        elLetterSender.textContent = config.senderName;
+        elLetterDate.textContent = config.dateText;
+
+        // Build Progress Dots
+        const dotElements = [];
+        elProgressDots.innerHTML = '';
+        for (let i = 0; i < totalOrnaments; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'progress-dot';
+          elProgressDots.appendChild(dot);
+          dotElements.push(dot);
+        }
+
+        // Build Projected 3D Floating Marker Buttons (✦ 01 .. 05)
+        const markerButtons = ornaments.map((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ornament-marker is-hidden';
+          btn.dataset.ornamentIndex = String(idx);
+          const num = String(idx + 1).padStart(2, '0');
+          btn.innerHTML = `<span class="marker-glyph">✦</span><span class="marker-text">${num}</span>`;
+          btn.title = item.tag || `新岁星签 ${num}`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openOrnament(idx);
+          });
+          elMarkersLayer.appendChild(btn);
+          return btn;
+        });
+
+        // Audio & 3D Scene Instances
+        const audio = new window.CardAudio(config.audio);
+
+        const scene = new window.AstralSpireScene(elWebgl, config, {
+          onConvergeComplete: () => {
+            elHudLayer.classList.remove('is-hidden');
+            elHudLayer.classList.add('is-fading-in');
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                elHudLayer.classList.remove('is-fading-in');
+              });
+            });
+          },
+          onOrnamentClick: (index) => {
+            openOrnament(index);
+          },
+          onTopStarClick: () => {
+            openLetter();
+          },
+          onFireworkExplode: () => {
+            audio.playFirework();
+          },
+          onMarkersUpdate: (states) => {
+            if (!states || states.length === 0) {
+              markerButtons.forEach((b) => b.classList.add('is-hidden'));
+              return;
+            }
+            const modalOpen =
+              !elOrnamentModal.classList.contains('is-hidden') ||
+              !elLetterModal.classList.contains('is-hidden');
+
+            states.forEach((st) => {
+              const btn = markerButtons[st.index];
+              if (!btn) return;
+              if (!st.visible || modalOpen) {
+                btn.classList.add('is-hidden');
+                return;
+              }
+              btn.classList.remove('is-hidden');
+              btn.style.transform = `translate3d(${st.x.toFixed(1)}px, ${st.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+              btn.classList.toggle('is-lit', st.lit);
+              btn.classList.toggle('is-hovered', st.hovered);
+              btn.classList.toggle('is-backside', st.backSide);
+              const glyph = btn.querySelector('.marker-glyph');
+              if (glyph) glyph.textContent = st.lit ? '✓' : '✦';
+            });
+          },
+        });
+
+        function getNextUnlitIndex(afterIndex) {
+          for (let offset = 1; offset <= totalOrnaments; offset++) {
+            const candidate = (afterIndex + offset + totalOrnaments) % totalOrnaments;
+            if (!litSet.has(candidate)) return candidate;
+          }
+          return -1;
+        }
+
+        function updateProgressUI() {
+          const count = litSet.size;
+          const allLit = count >= totalOrnaments && totalOrnaments > 0;
+          elProgressCount.textContent = `${count} / ${totalOrnaments}`;
+
+          dotElements.forEach((dot, idx) => {
+            dot.classList.toggle('is-lit', litSet.has(idx));
+          });
+
+          if (allLit) {
+            elLetterPsBox.classList.remove('is-locked');
+            elLetterPsBox.classList.add('is-unlocked');
+            elLetterPsLocked.classList.add('is-hidden');
+            elLetterPsUnlocked.classList.remove('is-hidden');
+            elLetterPsBadge.classList.remove('is-hidden');
+            elBtnOpenLetter.classList.add('has-ps-unlocked');
+          } else {
+            elLetterPsBox.classList.add('is-locked');
+            elLetterPsBox.classList.remove('is-unlocked');
+            elLetterPsLocked.classList.remove('is-hidden');
+            elLetterPsUnlocked.classList.add('is-hidden');
+            elLetterPsLockedText.textContent = formatTemplate(
+              config.letter.psLockedText,
+              Object.assign({}, baseVars, { count })
+            );
+          }
+        }
+
+        function updateMusicButtonUI() {
+          const muted = audio.isMuted();
+          elBtnMusic.classList.toggle('is-playing', !muted);
+          elBtnMusic.setAttribute('aria-pressed', String(!muted));
+          elBtnMusicLabel.textContent = muted
+            ? config.hud.musicMutedLabel || '已静音'
+            : config.hud.musicPlayingLabel || '友谊地久天长';
+        }
+
+        function openOrnament(index) {
+          const item = ornaments[index];
+          if (!item) return;
+
+          activeOrnamentIndex = index;
+          const newlyLit = !litSet.has(index);
+          litSet.add(index);
+
+          scene.markOrnamentLit(index);
+          scene.focusOrnament(index);
+          scene.setModalPaused(true);
+          audio.playOrnament(index);
+
+          elOrnamentTag.textContent = item.tag || `新岁星签 ${index + 1}`;
+          elOrnamentStep.textContent = `${index + 1} / ${totalOrnaments}`;
+          elOrnamentTitle.textContent = formatTemplate(item.title, baseVars);
+          elOrnamentContent.textContent = formatTemplate(item.content, baseVars);
+
+          const imgPath = (item.image || '').trim();
+          if (imgPath) {
+            elOrnamentImage.src = imgPath;
+            elOrnamentImageWrap.classList.remove('is-hidden');
+            elOrnamentImage.onerror = () => {
+              elOrnamentImageWrap.classList.add('is-hidden');
+            };
+          } else {
+            elOrnamentImageWrap.classList.add('is-hidden');
+            elOrnamentImage.removeAttribute('src');
+          }
+
+          const nextUnlit = getNextUnlitIndex(index);
+          if (nextUnlit === -1) {
+            elBtnOrnamentNext.textContent = '开启新年信笺 ✦';
+          } else {
+            elBtnOrnamentNext.textContent = '寻下一枚星签 →';
+          }
+
+          updateProgressUI();
+          elOrnamentModal.classList.remove('is-hidden');
+
+          if (newlyLit && litSet.size >= totalOrnaments && !allLitCelebrated) {
+            allLitCelebrated = true;
+            window.setTimeout(() => {
+              audio.playAllLit();
+              scene.triggerAllLitClimax();
+              elAllLitToast.classList.remove('is-hidden');
+            }, 380);
+          }
+        }
+
+        function closeOrnamentModal() {
+          elOrnamentModal.classList.add('is-hidden');
+          if (elLetterModal.classList.contains('is-hidden')) {
+            scene.setModalPaused(false);
+          }
+        }
+
+        function openLetter() {
+          elOrnamentModal.classList.add('is-hidden');
+          elAllLitToast.classList.add('is-hidden');
+          updateProgressUI();
+          elLetterModal.classList.remove('is-hidden');
+          scene.setModalPaused(true);
+          audio.playLetterOpen();
+        }
+
+        function closeLetterModal() {
+          elLetterModal.classList.add('is-hidden');
+          if (elOrnamentModal.classList.contains('is-hidden')) {
+            scene.setModalPaused(false);
+          }
+        }
+
+        // Event Bindings
+        elBtnIgnite.addEventListener('click', () => {
+          audio.unlockAndStart();
+          audio.playConverge();
+          updateMusicButtonUI();
+
+          elIntroOverlay.classList.add('is-leaving');
+          scene.startConvergence();
+          window.setTimeout(() => {
+            elIntroOverlay.classList.add('is-hidden');
+          }, 950);
+        });
+
+        elBtnFirework.addEventListener('click', () => {
+          scene.launchRandomFirework();
+        });
+
+        elBtnMusic.addEventListener('click', () => {
+          audio.toggleMute();
+          updateMusicButtonUI();
+        });
+
+        elBtnProgress.addEventListener('click', () => {
+          const nextUnlit = getNextUnlitIndex(-1);
+          if (nextUnlit !== -1) {
+            scene.focusOrnament(nextUnlit);
+          } else {
+            openLetter();
+          }
+        });
+
+        elBtnOpenLetter.addEventListener('click', () => {
+          openLetter();
+        });
+
+        elBtnToastOpen.addEventListener('click', () => {
+          openLetter();
+        });
+
+        elBtnToastClose.addEventListener('click', () => {
+          elAllLitToast.classList.add('is-hidden');
+        });
+
+        elBtnOrnamentNext.addEventListener('click', () => {
+          const nextUnlit = getNextUnlitIndex(activeOrnamentIndex);
+          closeOrnamentModal();
+          if (nextUnlit !== -1) {
+            scene.focusOrnament(nextUnlit);
+          } else {
+            openLetter();
+          }
+        });
+
+        elBtnPsFind.addEventListener('click', () => {
+          const nextUnlit = getNextUnlitIndex(-1);
+          closeLetterModal();
+          if (nextUnlit !== -1) {
+            scene.focusOrnament(nextUnlit);
+          }
+        });
+
+        document.querySelectorAll('[data-close="ornament"]').forEach((btn) => {
+          btn.addEventListener('click', closeOrnamentModal);
+        });
+        document.querySelectorAll('[data-close="letter"]').forEach((btn) => {
+          btn.addEventListener('click', closeLetterModal);
+        });
+
+        elOrnamentModal.addEventListener('click', (e) => {
+          if (e.target === elOrnamentModal) closeOrnamentModal();
+        });
+        elLetterModal.addEventListener('click', (e) => {
+          if (e.target === elLetterModal) closeLetterModal();
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (!elOrnamentModal.classList.contains('is-hidden')) closeOrnamentModal();
+            if (!elLetterModal.classList.contains('is-hidden')) closeLetterModal();
+          }
+        });
+
+        updateProgressUI();
+        updateMusicButtonUI();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
